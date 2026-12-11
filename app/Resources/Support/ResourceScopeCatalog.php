@@ -5,6 +5,7 @@ namespace App\Resources\Support;
 
 use App\Realms\Models\Realm;
 use App\Resources\Models\Resource;
+use App\Shared\Auth\AccountScope;
 use App\Shared\Tenants\TenantScope;
 use Lock\Server\Shared\Realms\RealmAudiences;
 use Lock\Server\Shared\Realms\RealmResolver;
@@ -12,8 +13,9 @@ use Lock\Server\Shared\Scopes\ScopeCatalog;
 
 /**
  * Only the requested resource's scopes are served, which keeps the realm from
- * issuing a scope the addressed resource never declared. A realm with tenancy
- * also serves the tenant scope, whatever the audience.
+ * issuing a scope the addressed resource never declared. Every realm serves
+ * the account scope, and a realm with tenancy the tenant scope, whatever the
+ * audience.
  */
 final readonly class ResourceScopeCatalog implements ScopeCatalog
 {
@@ -35,9 +37,11 @@ final readonly class ResourceScopeCatalog implements ScopeCatalog
             return [];
         }
 
-        $catalog = $realm->hasTenancy()
-            ? [TenantScope::TEMPLATE => __('tenants.scope', ['tenant' => '{tenant}'])]
-            : [];
+        $catalog = [AccountScope::NAME => __('user.scope')];
+
+        if ($realm->hasTenancy()) {
+            $catalog[TenantScope::TEMPLATE] = __('tenants.scope', ['tenant' => '{tenant}']);
+        }
 
         foreach ($this->resources->resources($realm) as $resource) {
             if (! in_array($this->identifier($resource), $audiences, true)) {

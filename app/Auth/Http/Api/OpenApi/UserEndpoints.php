@@ -29,9 +29,17 @@ final class UserEndpoints implements EndpointDefinition
             ],
         ];
 
+        $account = [
+            'x-group' => 'auth',
+            'tags' => ['User'],
+            'security' => [['protocolBearer' => []]],
+        ];
+
         return [
             Endpoint::route('oidc.userinfo', 'get', $operation),
             Endpoint::route('oidc.userinfo', 'post', $operation),
+            Endpoint::route('account.show', 'get', $account),
+            Endpoint::route('account.update', 'patch', $account),
         ];
     }
 

@@ -12,6 +12,7 @@ use Spatie\LaravelData\Optional;
 
 final class UpdateUserData extends ApiData
 {
+    /** @param Optional|array<string, mixed> $properties */
     public function __construct(
         #[SpecProperty('Display name of the user.')]
         #[Max(255)]
@@ -26,5 +27,7 @@ final class UpdateUserData extends ApiData
         #[SpecProperty('Preferred IANA time zone. `null` falls back to the default.')]
         #[Timezone]
         public Optional|string|null $timezone = new Optional,
+        #[SpecProperty('A JSON merge patch (RFC 7396) for the user\'s properties: keys set to `null` are removed, objects merge, other values replace.')]
+        public Optional|array $properties = new Optional,
     ) {}
 }

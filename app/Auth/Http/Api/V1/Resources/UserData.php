@@ -33,6 +33,8 @@ final class UserData extends Data
         public ?string $timezone,
         #[SpecProperty('Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships.')]
         public array $roles,
+        #[SpecProperty('Free-form JSON object the user and administrators keep on the account.')]
+        public object $properties,
         #[SpecProperty('When the user was created.')]
         public ?CarbonImmutable $createdAt,
         #[SpecProperty('When the user was last changed.')]
@@ -54,6 +56,7 @@ final class UserData extends Data
             locale: $user->locale,
             timezone: $user->timezone,
             roles: array_values($user->roles->sortBy('name')->map(fn (Role $role): array => ['id' => $role->id, 'name' => $role->name])->all()),
+            properties: (object) ($user->properties ?? []),
             createdAt: $user->created_at,
             updatedAt: $user->updated_at,
         );

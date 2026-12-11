@@ -12,6 +12,7 @@ use Spatie\LaravelData\Optional;
 
 final class CreateUserData extends ApiData
 {
+    /** @param Optional|array<string, mixed> $properties */
     public function __construct(
         #[SpecProperty('Display name of the user.')]
         #[Max(255)]
@@ -28,5 +29,7 @@ final class CreateUserData extends ApiData
         #[SpecProperty('Preferred IANA time zone.')]
         #[Timezone]
         public Optional|string $timezone = new Optional,
+        #[SpecProperty('Free-form JSON object for the application\'s own user properties, at most 16 KB.')]
+        public Optional|array $properties = new Optional,
     ) {}
 }

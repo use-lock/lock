@@ -6,6 +6,7 @@ use App\Admin\Enums\ManagementScope;
 use Bambamboole\Spectacular\OpenApi\GroupedOpenApiDocuments;
 use Dedoc\Scramble\Generator;
 
+const ACCOUNT_API_PATHS = ['/v1/me'];
 const ADMIN_API_PATHS = ['/v1/realms', '/v1/realms/{realm}', '/v1/realms/{realm}/theme-assets', '/v1/realms/{realm}/theme-assets/{name}'];
 
 it('documents resource operations and nested scope commands for the playground', function () {
@@ -15,7 +16,7 @@ it('documents resource operations and nested scope commands for the playground',
     $item = $collection.'/{resource}';
 
     foreach ($document['paths'] as $path => $operations) {
-        if (! str_starts_with($path, '/v1/')) {
+        if (! str_starts_with($path, '/v1/') || in_array($path, ACCOUNT_API_PATHS, true)) {
             continue;
         }
 
@@ -66,7 +67,7 @@ it('separates admin management and auth documentation', function () {
                 continue;
             }
 
-            $group = str_starts_with($path, '/v1/')
+            $group = str_starts_with($path, '/v1/') && ! in_array($path, ACCOUNT_API_PATHS, true)
                 ? (in_array($path, ADMIN_API_PATHS, true) ? 'admin' : 'management')
                 : 'auth';
 
@@ -80,7 +81,7 @@ it('separates admin management and auth documentation', function () {
         ->and($groups['admin']['paths'])->toHaveKeys(ADMIN_API_PATHS)->toHaveCount(count(ADMIN_API_PATHS))
         ->and($groups['management']['paths'])->toHaveKeys(['/v1/realms/{realm}/clients', '/v1/realms/{realm}/resources', '/v1/realms/{realm}/social-providers'])
         ->not->toHaveKeys(['/v1/realms', '/oauth/token'])
-        ->and($groups['auth']['paths'])->toHaveKeys(['/oauth/token', '/oauth/userinfo', '/.well-known/openid-configuration'])
+        ->and($groups['auth']['paths'])->toHaveKeys(['/oauth/token', '/oauth/userinfo', '/.well-known/openid-configuration', ...ACCOUNT_API_PATHS])
         ->not->toHaveKeys(['/v1/realms', '/v1/realms/{realm}/clients'])
         ->and($document['components']['securitySchemes']['adminOAuth2']['flows']['clientCredentials']['scopes'])
         ->toHaveKeys(['realms:read', 'realms:write'])->toHaveCount(2)

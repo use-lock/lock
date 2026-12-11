@@ -4,6 +4,7 @@ declare(strict_types=1);
 use App\Admin\Enums\ApiResource;
 use App\Admin\Enums\ManagementScope;
 use App\Admin\Http\Middleware\EnsureScopes;
+use App\Auth\Http\Api\V1\Controllers\AccountController;
 use App\Auth\Http\Api\V1\Controllers\UserController;
 use App\Clients\Http\Api\V1\Controllers\ClientController;
 use App\Realms\Http\Api\V1\Controllers\RealmController;
@@ -12,11 +13,14 @@ use App\Realms\Http\Api\V1\Controllers\SocialProviderController;
 use App\Resources\Http\Api\V1\Controllers\ResourceController;
 use App\Roles\Http\Api\V1\Controllers\RoleController;
 use App\Roles\Http\Api\V1\Controllers\UserRoleController;
+use App\Shared\Auth\AccountScope;
 use App\Tenants\Http\Api\V1\Controllers\TenantController;
 use App\Tenants\Http\Api\V1\Controllers\TenantMemberController;
 use App\Tenants\Http\Api\V1\Controllers\UserTenantController;
 use Illuminate\Support\Facades\Route;
+use Lock\Server\Realms\Http\Middleware\ResolveRealm;
 use Lock\Server\Tokens\Http\Middleware\CheckAudience;
+use Lock\Server\Tokens\Http\Middleware\CheckScopes;
 
 /*
  * The management API is the master realm's protected resource, so it only
@@ -129,4 +133,17 @@ Route::prefix('v1')
                 Route::delete('realms/{realm}/tenants/{tenant}/members/{user}', [TenantMemberController::class, 'destroy'])->name('realms.tenants.members.destroy');
             });
         });
+    });
+
+/*
+ * A person's own account, on every realm's host. The token only has to carry
+ * the `account` scope: like userinfo, it answers whichever client the user
+ * granted that scope to, and a token without a user behind it gets nothing.
+ */
+Route::prefix('v1')
+    ->name('account.')
+    ->middleware([ResolveRealm::class, 'auth:oidc', 'throttle:management-api', CheckScopes::using(AccountScope::NAME)])
+    ->group(function (): void {
+        Route::get('me', [AccountController::class, 'show'])->name('show');
+        Route::patch('me', [AccountController::class, 'update'])->name('update');
     });

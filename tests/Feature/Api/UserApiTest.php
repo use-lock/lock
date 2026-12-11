@@ -222,6 +222,26 @@ it('lists the tenants a user belongs to', function () {
         ->assertJsonPath('data.0.slug', 'acme');
 });
 
+it('creates a user with properties and merges a patch into them', function () {
+    Notification::fake();
+    $token = managementApiToken($this, ManagementScope::UsersRead, ManagementScope::UsersWrite);
+
+    $id = $this->withToken($token)
+        ->postJson(usersUrl($this->realm), ['name' => 'Wanda', 'email' => 'wanda@example.com', 'properties' => ['plan' => 'pro', 'seats' => 3]])
+        ->assertCreated()
+        ->assertJsonPath('data.properties.plan', 'pro')
+        ->json('data.id');
+    auth()->forgetGuards();
+
+    $this->withToken($token)
+        ->patchJson(usersUrl($this->realm, $id), ['properties' => ['seats' => null, 'flags' => ['beta' => true]]])
+        ->assertOk()
+        ->assertJsonPath('data.properties.flags.beta', true)
+        ->assertJsonMissingPath('data.properties.seats');
+
+    expect(User::query()->findOrFail((string) $id)->properties)->toBe(['plan' => 'pro', 'flags' => ['beta' => true]]);
+});
+
 it('refuses to block, delete or change the roles of the person behind the token', function () {
     provisionManagementApi();
     $scopes = [ManagementScope::UsersRead, ManagementScope::UsersWrite, ManagementScope::RolesRead, ManagementScope::RolesWrite];
