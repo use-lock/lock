@@ -2,8 +2,8 @@
     "openapi": "3.1.2",
     "info": {
         "title": "Lock API",
-        "version": "0.4.0",
-        "description": "OAuth and OpenID Connect endpoints, discovery metadata, and the APIs for managing this Lock instance. Protocol endpoints are served on each realm\u2019s own host.",
+        "version": "0.5.0",
+        "description": "OAuth and OpenID Connect endpoints, discovery metadata, and the APIs for managing this Lock instance. Protocol endpoints are served on each realm’s own host.",
         "license": {
             "name": "MIT",
             "identifier": "MIT"
@@ -34,7 +34,9 @@
                 "operationId": "v1.realms.index",
                 "description": "Every realm this instance serves, the administration realm included.",
                 "summary": "List realms",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "sort",
@@ -105,7 +107,12 @@
                             "type": "array",
                             "items": {
                                 "type": "string",
-                                "enum": ["pending", "verified", "unreachable", "misrouted"]
+                                "enum": [
+                                    "pending",
+                                    "verified",
+                                    "unreachable",
+                                    "misrouted"
+                                ]
                             }
                         },
                         "explode": false
@@ -150,7 +157,10 @@
                                                 "type": "object",
                                                 "properties": {
                                                     "url": {
-                                                        "type": ["string", "null"]
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
                                                     },
                                                     "label": {
                                                         "type": "string"
@@ -159,7 +169,11 @@
                                                         "type": "boolean"
                                                     }
                                                 },
-                                                "required": ["url", "label", "active"]
+                                                "required": [
+                                                    "url",
+                                                    "label",
+                                                    "active"
+                                                ]
                                             }
                                         },
                                         "meta": {
@@ -170,10 +184,16 @@
                                                     "minimum": 1
                                                 },
                                                 "first_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "from": {
-                                                    "type": ["integer", "null"],
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
                                                     "minimum": 1
                                                 },
                                                 "last_page": {
@@ -181,23 +201,38 @@
                                                     "minimum": 1
                                                 },
                                                 "last_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "next_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "path": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "per_page": {
                                                     "type": "integer",
                                                     "minimum": 0
                                                 },
                                                 "prev_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "to": {
-                                                    "type": ["integer", "null"],
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
                                                     "minimum": 1
                                                 },
                                                 "total": {
@@ -220,7 +255,11 @@
                                             ]
                                         }
                                     },
-                                    "required": ["data", "links", "meta"]
+                                    "required": [
+                                        "data",
+                                        "links",
+                                        "meta"
+                                    ]
                                 }
                             }
                         },
@@ -239,23 +278,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -266,14 +288,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -288,45 +315,26 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
-                    }
-                },
-                "security": [
-                    {
-                        "adminOAuth2": ["realms:read"]
-                    }
-                ],
-                "x-group": "admin"
-            },
-            "post": {
-                "operationId": "v1.realms.store",
-                "description": "The realm gets its own signing keypair, and its domain is checked right\naway. A domain that does not reach this instance yet is reported through\n`domain_status` rather than refused \u2014 DNS and the proxy usually follow.\nSettings left out of `settings` follow the instance defaults.",
-                "summary": "Create a realm",
-                "tags": ["Admin API"],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/CreateRealmData"
-                            }
-                        }
-                    }
-                },
-                "responses": {
+                    },
                     "429": {
                         "description": "Too many requests",
                         "content": {
@@ -339,11 +347,41 @@
                                             "description": "Error overview."
                                         }
                                     },
-                                    "required": ["message"]
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
-                    },
+                    }
+                },
+                "security": [
+                    {
+                        "adminOAuth2": [
+                            "realms:read"
+                        ]
+                    }
+                ],
+                "x-group": "admin"
+            },
+            "post": {
+                "operationId": "v1.realms.store",
+                "description": "The realm gets its own signing keypair, and its domain is checked right\naway. A domain that does not reach this instance yet is reported through\n`domain_status` rather than refused — DNS and the proxy usually follow.\nSettings left out of `settings` follow the instance defaults.",
+                "summary": "Create a realm",
+                "tags": [
+                    "Admin API"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRealmData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
                     "201": {
                         "description": "",
                         "content": {
@@ -355,7 +393,9 @@
                                             "$ref": "#/components/schemas/RealmData"
                                         }
                                     },
-                                    "required": ["data"]
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         },
@@ -374,9 +414,6 @@
                             }
                         }
                     },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -387,14 +424,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -409,14 +451,41 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -424,7 +493,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:write"]
+                        "adminOAuth2": [
+                            "realms:write"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -434,7 +505,9 @@
             "get": {
                 "operationId": "v1.realms.show",
                 "summary": "Show a realm",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -458,7 +531,9 @@
                                             "$ref": "#/components/schemas/RealmData"
                                         }
                                     },
-                                    "required": ["data"]
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         },
@@ -477,26 +552,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -507,14 +562,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -529,14 +589,41 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -544,7 +631,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:read"]
+                        "adminOAuth2": [
+                            "realms:read"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -553,7 +642,9 @@
                 "operationId": "v1.realms.destroy",
                 "description": "Purges the realm's users, roles, clients, tokens and keys, and frees its\nslug. The administration realm cannot be deleted.",
                 "summary": "Delete a realm",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -583,6 +674,63 @@
                             }
                         }
                     },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant realms:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
                     "409": {
                         "description": "An error",
                         "content": {
@@ -598,7 +746,9 @@
                                             ]
                                         }
                                     },
-                                    "required": ["message"]
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -615,54 +765,9 @@
                                             "description": "Error overview."
                                         }
                                     },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
-                    "401": {
-                        "description": "The access token is missing, expired, or not addressed to this API.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "error": {
-                                            "type": "string",
-                                            "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
-                                        },
-                                        "error_description": {
-                                            "type": "string",
-                                            "description": "A human readable explanation."
-                                        }
-                                    },
-                                    "required": ["error", "error_description"]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "The access token does not grant realms:write.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "error": {
-                                            "type": "string",
-                                            "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
-                                        },
-                                        "error_description": {
-                                            "type": "string",
-                                            "description": "A human readable explanation."
-                                        }
-                                    },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -670,7 +775,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:write"]
+                        "adminOAuth2": [
+                            "realms:write"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -679,7 +786,9 @@
                 "operationId": "v1.realms.update",
                 "description": "A realm's slug is immutable. Settings left out of `settings` keep\ntheir current value. Re-pointing the domain changes the issuer of every\ntoken the realm mints and restarts the domain check.",
                 "summary": "Update a realm",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -713,7 +822,9 @@
                                             "$ref": "#/components/schemas/RealmData"
                                         }
                                     },
-                                    "required": ["data"]
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         },
@@ -732,29 +843,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -765,14 +853,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -787,14 +880,44 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -802,7 +925,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:write"]
+                        "adminOAuth2": [
+                            "realms:write"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -812,7 +937,9 @@
             "get": {
                 "operationId": "v1.realms.theme-assets.index",
                 "summary": "List a realm's theme files",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "sort",
@@ -823,7 +950,12 @@
                             "type": "array",
                             "items": {
                                 "type": "string",
-                                "enum": ["name", "-name", "created_at", "-created_at"]
+                                "enum": [
+                                    "name",
+                                    "-name",
+                                    "created_at",
+                                    "-created_at"
+                                ]
                             }
                         },
                         "explode": false
@@ -877,7 +1009,10 @@
                                                 "type": "object",
                                                 "properties": {
                                                     "url": {
-                                                        "type": ["string", "null"]
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
                                                     },
                                                     "label": {
                                                         "type": "string"
@@ -886,7 +1021,11 @@
                                                         "type": "boolean"
                                                     }
                                                 },
-                                                "required": ["url", "label", "active"]
+                                                "required": [
+                                                    "url",
+                                                    "label",
+                                                    "active"
+                                                ]
                                             }
                                         },
                                         "meta": {
@@ -897,10 +1036,16 @@
                                                     "minimum": 1
                                                 },
                                                 "first_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "from": {
-                                                    "type": ["integer", "null"],
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
                                                     "minimum": 1
                                                 },
                                                 "last_page": {
@@ -908,23 +1053,38 @@
                                                     "minimum": 1
                                                 },
                                                 "last_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "next_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "path": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "per_page": {
                                                     "type": "integer",
                                                     "minimum": 0
                                                 },
                                                 "prev_page_url": {
-                                                    "type": ["string", "null"]
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
                                                 },
                                                 "to": {
-                                                    "type": ["integer", "null"],
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
                                                     "minimum": 1
                                                 },
                                                 "total": {
@@ -947,7 +1107,11 @@
                                             ]
                                         }
                                     },
-                                    "required": ["data", "links", "meta"]
+                                    "required": [
+                                        "data",
+                                        "links",
+                                        "meta"
+                                    ]
                                 }
                             }
                         },
@@ -966,26 +1130,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -996,14 +1140,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -1018,25 +1167,54 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
                     },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
                     }
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:read"]
+                        "adminOAuth2": [
+                            "realms:read"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -1046,7 +1224,9 @@
             "get": {
                 "operationId": "v1.realms.theme-assets.show",
                 "summary": "Show a theme file",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -1078,7 +1258,9 @@
                                             "$ref": "#/components/schemas/RealmThemeAssetData"
                                         }
                                     },
-                                    "required": ["data"]
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         },
@@ -1097,26 +1279,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -1127,14 +1289,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -1149,14 +1316,41 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -1164,7 +1358,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:read"]
+                        "adminOAuth2": [
+                            "realms:read"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -1173,7 +1369,9 @@
                 "operationId": "v1.realms.theme-assets.update",
                 "description": "The request body is the file itself. Its name decides its type: PNG, JPEG,\nWebP, SVG or WOFF2, up to 5 MB. Uploading the same bytes again changes\nnothing, and new bytes replace the file. A theme setting names it as\n`asset:<name>`.",
                 "summary": "Upload a theme file",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -1205,7 +1403,9 @@
                                             "$ref": "#/components/schemas/RealmThemeAssetData"
                                         }
                                     },
-                                    "required": ["data"]
+                                    "required": [
+                                        "data"
+                                    ]
                                 }
                             }
                         },
@@ -1224,29 +1424,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -1257,14 +1434,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -1279,14 +1461,44 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -1294,7 +1506,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:write"]
+                        "adminOAuth2": [
+                            "realms:write"
+                        ]
                     }
                 ],
                 "x-group": "admin",
@@ -1314,7 +1528,9 @@
                 "operationId": "v1.realms.theme-assets.destroy",
                 "description": "A theme setting that still names the file is left as it is and renders\nwithout it.",
                 "summary": "Delete a theme file",
-                "tags": ["Admin API"],
+                "tags": [
+                    "Admin API"
+                ],
                 "parameters": [
                     {
                         "name": "realm",
@@ -1352,26 +1568,6 @@
                             }
                         }
                     },
-                    "429": {
-                        "description": "Too many requests",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": ["message"]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "401": {
                         "description": "The access token is missing, expired, or not addressed to this API.",
                         "content": {
@@ -1382,14 +1578,19 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["invalid_token"]
+                                            "enum": [
+                                                "invalid_token"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
                                 }
                             }
                         }
@@ -1404,14 +1605,41 @@
                                         "error": {
                                             "type": "string",
                                             "description": "The RFC 6749 error code.",
-                                            "enum": ["insufficient_scope"]
+                                            "enum": [
+                                                "insufficient_scope"
+                                            ]
                                         },
                                         "error_description": {
                                             "type": "string",
                                             "description": "A human readable explanation."
                                         }
                                     },
-                                    "required": ["error", "error_description"]
+                                    "required": [
+                                        "error",
+                                        "error_description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
                                 }
                             }
                         }
@@ -1419,7 +1647,9 @@
                 },
                 "security": [
                     {
-                        "adminOAuth2": ["realms:write"]
+                        "adminOAuth2": [
+                            "realms:write"
+                        ]
                     }
                 ],
                 "x-group": "admin"
@@ -1509,7 +1739,11 @@
             "AuthorizationCodeRequest": {
                 "type": "object",
                 "title": "Authorization code",
-                "required": ["grant_type", "code", "code_verifier"],
+                "required": [
+                    "grant_type",
+                    "code",
+                    "code_verifier"
+                ],
                 "properties": {
                     "client_id": {
                         "type": "string",
@@ -1541,7 +1775,9 @@
                     },
                     "grant_type": {
                         "type": "string",
-                        "enum": ["authorization_code"]
+                        "enum": [
+                            "authorization_code"
+                        ]
                     },
                     "code": {
                         "type": "string"
@@ -1562,7 +1798,9 @@
             "ClientCredentialsRequest": {
                 "type": "object",
                 "title": "Client credentials",
-                "required": ["grant_type"],
+                "required": [
+                    "grant_type"
+                ],
                 "properties": {
                     "client_id": {
                         "type": "string",
@@ -1594,7 +1832,9 @@
                     },
                     "grant_type": {
                         "type": "string",
-                        "enum": ["client_credentials"]
+                        "enum": [
+                            "client_credentials"
+                        ]
                     }
                 }
             },
@@ -1650,12 +1890,15 @@
                         "description": "Whether the identity is asked to consent before the client is granted its scopes."
                     },
                     "backchannel_logout_uri": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Where a back-channel logout token is delivered."
                     },
                     "scopes": {
                         "type": "array",
-                        "description": "The scopes the client is granted, from the realm\u2019s client policy.",
+                        "description": "The scopes the client is granted, from the realm’s client policy.",
                         "items": {
                             "type": "string"
                         },
@@ -1674,15 +1917,24 @@
                         "description": "Whether the client is blocked from obtaining tokens."
                     },
                     "revoked_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the client was blocked, if it is."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the client was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the client was last changed."
                     }
                 },
@@ -1710,11 +1962,16 @@
                         "description": "The identifier a relying party authenticates with."
                     },
                     "secret": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "The credential disclosed by this explicit write-scoped operation; null for a public client."
                     }
                 },
-                "required": ["client_id"],
+                "required": [
+                    "client_id"
+                ],
                 "title": "ClientSecretData"
             },
             "CreateClientData": {
@@ -1734,7 +1991,11 @@
                         "description": "The grants the client may use.",
                         "items": {
                             "type": "string",
-                            "enum": ["authorization_code", "refresh_token", "client_credentials"]
+                            "enum": [
+                                "authorization_code",
+                                "refresh_token",
+                                "client_credentials"
+                            ]
                         },
                         "minItems": 1
                     },
@@ -1759,7 +2020,10 @@
                         "description": "Whether the identity is asked to consent before the client is granted its scopes."
                     },
                     "backchannel_logout_uri": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "format": "uri",
                         "description": "Where a back-channel logout token is delivered.",
                         "maxLength": 2048
@@ -1770,14 +2034,18 @@
                     },
                     "allowed_audiences": {
                         "type": "array",
-                        "description": "The RFC 8707 resources the client may request tokens for, each spelled exactly as the client sends it in `resource` and as it appears in the token's `aud`: the realm's issuer, or a registered resource's identifier resolved against it \u2014 a relative identifier, a bare path segment such as `docpipe`, becomes the issuer with `/docpipe` appended, an absolute one stays as it is.",
+                        "description": "The RFC 8707 resources the client may request tokens for, each spelled exactly as the client sends it in `resource` and as it appears in the token's `aud`: the realm's issuer, or a registered resource's identifier resolved against it — a relative identifier, a bare path segment such as `docpipe`, becomes the issuer with `/docpipe` appended, an absolute one stays as it is.",
                         "items": {
                             "type": "string"
                         },
                         "maxItems": 100
                     }
                 },
-                "required": ["name", "token_endpoint_auth_method", "grant_types"],
+                "required": [
+                    "name",
+                    "token_endpoint_auth_method",
+                    "grant_types"
+                ],
                 "title": "CreateClientData"
             },
             "CreateRealmData": {
@@ -1785,7 +2053,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "Human readable name shown to the realm\u2019s users.",
+                        "description": "Human readable name shown to the realm’s users.",
                         "maxLength": 255
                     },
                     "slug": {
@@ -1801,7 +2069,7 @@
                         "maxLength": 253
                     },
                     "settings": {
-                        "description": "The realm\u2019s policy. Settings left out follow the instance defaults.",
+                        "description": "The realm’s policy. Settings left out follow the instance defaults.",
                         "$ref": "#/components/schemas/RealmSettingsPatch"
                     },
                     "theme": {
@@ -1809,7 +2077,11 @@
                         "$ref": "#/components/schemas/RealmThemePatch"
                     }
                 },
-                "required": ["name", "slug", "domain"],
+                "required": [
+                    "name",
+                    "slug",
+                    "domain"
+                ],
                 "title": "CreateRealmData"
             },
             "CreateResourceData": {
@@ -1833,7 +2105,10 @@
                         }
                     }
                 },
-                "required": ["identifier", "name"],
+                "required": [
+                    "identifier",
+                    "name"
+                ],
                 "title": "CreateResourceData"
             },
             "CreateResourceScopeData": {
@@ -1846,12 +2121,17 @@
                         "maxLength": 255
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Human readable description of the scope. Null clears the description.",
                         "maxLength": 255
                     }
                 },
-                "required": ["value"],
+                "required": [
+                    "value"
+                ],
                 "title": "CreateResourceScopeData"
             },
             "CreateRoleData": {
@@ -1863,7 +2143,10 @@
                         "maxLength": 255
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "What the role is for.",
                         "maxLength": 1000
                     },
@@ -1891,7 +2174,9 @@
                         }
                     }
                 },
-                "required": ["name"],
+                "required": [
+                    "name"
+                ],
                 "title": "CreateRoleData"
             },
             "CreateSocialProviderData": {
@@ -1916,7 +2201,12 @@
                         "description": "Whether the realm accepts sign-ins through this provider."
                     }
                 },
-                "required": ["key", "driver", "config", "enabled"],
+                "required": [
+                    "key",
+                    "driver",
+                    "config",
+                    "enabled"
+                ],
                 "title": "CreateSocialProviderData"
             },
             "CreateTenantData": {
@@ -1939,7 +2229,9 @@
                         "description": "UUID of a user of the realm who becomes the first member and holds the realm's owner presets in the tenant."
                     }
                 },
-                "required": ["name"],
+                "required": [
+                    "name"
+                ],
                 "title": "CreateTenantData"
             },
             "CreatedClientData": {
@@ -1954,7 +2246,10 @@
                         "$ref": "#/components/schemas/ClientSecretData"
                     }
                 },
-                "required": ["client", "credentials"],
+                "required": [
+                    "client",
+                    "credentials"
+                ],
                 "title": "CreatedClientData"
             },
             "OAuthAuthorizationRequest": {
@@ -1971,7 +2266,9 @@
                     },
                     "response_type": {
                         "type": "string",
-                        "enum": ["code"]
+                        "enum": [
+                            "code"
+                        ]
                     },
                     "redirect_uri": {
                         "type": "string",
@@ -2008,7 +2305,9 @@
                     },
                     "code_challenge_method": {
                         "type": "string",
-                        "enum": ["S256"]
+                        "enum": [
+                            "S256"
+                        ]
                     },
                     "nonce": {
                         "type": "string",
@@ -2032,7 +2331,9 @@
                     },
                     "response_mode": {
                         "type": "string",
-                        "enum": ["query"]
+                        "enum": [
+                            "query"
+                        ]
                     },
                     "_token": {
                         "type": "string",
@@ -2042,7 +2343,9 @@
             },
             "OAuthClientRegistration": {
                 "type": "object",
-                "required": ["redirect_uris"],
+                "required": [
+                    "redirect_uris"
+                ],
                 "properties": {
                     "redirect_uris": {
                         "type": "array",
@@ -2066,22 +2369,36 @@
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["authorization_code", "refresh_token"]
+                            "enum": [
+                                "authorization_code",
+                                "refresh_token"
+                            ]
                         },
-                        "default": ["authorization_code", "refresh_token"],
+                        "default": [
+                            "authorization_code",
+                            "refresh_token"
+                        ],
                         "description": "Must include authorization_code."
                     },
                     "response_types": {
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["code"]
+                            "enum": [
+                                "code"
+                            ]
                         },
-                        "default": ["code"]
+                        "default": [
+                            "code"
+                        ]
                     },
                     "token_endpoint_auth_method": {
                         "type": "string",
-                        "enum": ["none", "client_secret_basic", "client_secret_post"],
+                        "enum": [
+                            "none",
+                            "client_secret_basic",
+                            "client_secret_post"
+                        ],
                         "default": "none"
                     },
                     "backchannel_logout_uri": {
@@ -2096,7 +2413,9 @@
             },
             "OAuthConsentRequest": {
                 "type": "object",
-                "required": ["auth_token"],
+                "required": [
+                    "auth_token"
+                ],
                 "properties": {
                     "auth_token": {
                         "type": "string",
@@ -2110,7 +2429,10 @@
             },
             "OAuthError": {
                 "type": "object",
-                "required": ["error", "error_description"],
+                "required": [
+                    "error",
+                    "error_description"
+                ],
                 "properties": {
                     "error": {
                         "type": "string"
@@ -2122,14 +2444,18 @@
             },
             "OAuthIntrospection": {
                 "type": "object",
-                "required": ["active"],
+                "required": [
+                    "active"
+                ],
                 "properties": {
                     "active": {
                         "type": "boolean"
                     },
                     "token_type": {
                         "type": "string",
-                        "enum": ["Bearer"]
+                        "enum": [
+                            "Bearer"
+                        ]
                     },
                     "scope": {
                         "type": "string"
@@ -2205,7 +2531,9 @@
             },
             "OAuthPresentedToken": {
                 "type": "object",
-                "required": ["token"],
+                "required": [
+                    "token"
+                ],
                 "properties": {
                     "client_id": {
                         "type": "string",
@@ -2254,7 +2582,9 @@
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["header"]
+                            "enum": [
+                                "header"
+                            ]
                         }
                     }
                 }
@@ -2294,22 +2624,36 @@
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["authorization_code", "refresh_token"]
+                            "enum": [
+                                "authorization_code",
+                                "refresh_token"
+                            ]
                         },
-                        "default": ["authorization_code", "refresh_token"],
+                        "default": [
+                            "authorization_code",
+                            "refresh_token"
+                        ],
                         "description": "Must include authorization_code."
                     },
                     "response_types": {
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["code"]
+                            "enum": [
+                                "code"
+                            ]
                         },
-                        "default": ["code"]
+                        "default": [
+                            "code"
+                        ]
                     },
                     "token_endpoint_auth_method": {
                         "type": "string",
-                        "enum": ["none", "client_secret_basic", "client_secret_post"],
+                        "enum": [
+                            "none",
+                            "client_secret_basic",
+                            "client_secret_post"
+                        ],
                         "default": "none"
                     },
                     "backchannel_logout_uri": {
@@ -2332,7 +2676,9 @@
                     },
                     "client_secret_expires_at": {
                         "type": "integer",
-                        "enum": [0],
+                        "enum": [
+                            0
+                        ],
                         "description": "Returned with a client secret; zero means it does not expire."
                     },
                     "scope": {
@@ -2369,14 +2715,20 @@
             },
             "OAuthTokenResponse": {
                 "type": "object",
-                "required": ["access_token", "token_type", "expires_in"],
+                "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                ],
                 "properties": {
                     "access_token": {
                         "type": "string"
                     },
                     "token_type": {
                         "type": "string",
-                        "enum": ["Bearer"]
+                        "enum": [
+                            "Bearer"
+                        ]
                     },
                     "expires_in": {
                         "type": "integer",
@@ -2396,7 +2748,9 @@
                     },
                     "issued_token_type": {
                         "type": "string",
-                        "enum": ["urn:ietf:params:oauth:token-type:access_token"],
+                        "enum": [
+                            "urn:ietf:params:oauth:token-type:access_token"
+                        ],
                         "description": "Present for token exchange."
                     }
                 },
@@ -2404,28 +2758,43 @@
             },
             "OidcJwks": {
                 "type": "object",
-                "required": ["keys"],
+                "required": [
+                    "keys"
+                ],
                 "properties": {
                     "keys": {
                         "type": "array",
                         "items": {
                             "type": "object",
-                            "required": ["kty", "use", "kid", "alg", "n", "e"],
+                            "required": [
+                                "kty",
+                                "use",
+                                "kid",
+                                "alg",
+                                "n",
+                                "e"
+                            ],
                             "properties": {
                                 "kty": {
                                     "type": "string",
-                                    "enum": ["RSA"]
+                                    "enum": [
+                                        "RSA"
+                                    ]
                                 },
                                 "use": {
                                     "type": "string",
-                                    "enum": ["sig"]
+                                    "enum": [
+                                        "sig"
+                                    ]
                                 },
                                 "kid": {
                                     "type": "string"
                                 },
                                 "alg": {
                                     "type": "string",
-                                    "enum": ["RS256"]
+                                    "enum": [
+                                        "RS256"
+                                    ]
                                 },
                                 "n": {
                                     "type": "string",
@@ -2531,15 +2900,21 @@
                     },
                     "claims_parameter_supported": {
                         "type": "boolean",
-                        "enum": [false]
+                        "enum": [
+                            false
+                        ]
                     },
                     "request_parameter_supported": {
                         "type": "boolean",
-                        "enum": [false]
+                        "enum": [
+                            false
+                        ]
                     },
                     "request_uri_parameter_supported": {
                         "type": "boolean",
-                        "enum": [false]
+                        "enum": [
+                            false
+                        ]
                     },
                     "code_challenge_methods_supported": {
                         "type": "array",
@@ -2549,15 +2924,21 @@
                     },
                     "authorization_response_iss_parameter_supported": {
                         "type": "boolean",
-                        "enum": [true]
+                        "enum": [
+                            true
+                        ]
                     },
                     "backchannel_logout_supported": {
                         "type": "boolean",
-                        "enum": [true]
+                        "enum": [
+                            true
+                        ]
                     },
                     "backchannel_logout_session_supported": {
                         "type": "boolean",
-                        "enum": [true]
+                        "enum": [
+                            true
+                        ]
                     },
                     "token_endpoint_auth_methods_supported": {
                         "type": "array",
@@ -2601,7 +2982,9 @@
             },
             "OidcUserinfo": {
                 "type": "object",
-                "required": ["sub"],
+                "required": [
+                    "sub"
+                ],
                 "properties": {
                     "sub": {
                         "type": "string",
@@ -2636,7 +3019,11 @@
             },
             "RealmAppearance": {
                 "type": "string",
-                "enum": ["system", "light", "dark"],
+                "enum": [
+                    "system",
+                    "light",
+                    "dark"
+                ],
                 "title": "RealmAppearance"
             },
             "RealmData": {
@@ -2656,10 +3043,13 @@
                     },
                     "issuer": {
                         "type": "string",
-                        "description": "The realm\u2019s OIDC issuer, the `iss` of every token it mints."
+                        "description": "The realm’s OIDC issuer, the `iss` of every token it mints."
                     },
                     "domain": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "The configured domain; null for the master realm, which follows APP_URL."
                     },
                     "domain_status": {
@@ -2667,11 +3057,17 @@
                         "$ref": "#/components/schemas/RealmDomainStatus"
                     },
                     "domain_checked_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the domain was last checked."
                     },
                     "domain_check_error": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Why the last domain check failed, when it did."
                     },
                     "master": {
@@ -2679,7 +3075,7 @@
                         "description": "Whether this is the administration realm, which cannot be deleted or re-pointed."
                     },
                     "settings": {
-                        "description": "The realm\u2019s own policy.",
+                        "description": "The realm’s own policy.",
                         "$ref": "#/components/schemas/RealmSettings"
                     },
                     "theme": {
@@ -2687,11 +3083,17 @@
                         "$ref": "#/components/schemas/RealmTheme"
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the realm was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the realm was last changed."
                     }
                 },
@@ -2710,7 +3112,12 @@
             "RealmDomainStatus": {
                 "type": "string",
                 "description": "What the last domain check found. `Unreachable` means no HTTP answer at all (DNS, connection, TLS); `Misrouted` means something answered, but not this Lock instance.\n",
-                "enum": ["pending", "verified", "unreachable", "misrouted"],
+                "enum": [
+                    "pending",
+                    "verified",
+                    "unreachable",
+                    "misrouted"
+                ],
                 "title": "RealmDomainStatus"
             },
             "RealmSettings": {
@@ -3120,7 +3527,13 @@
                         "description": "The SHA-256 of the file's contents."
                     }
                 },
-                "required": ["name", "url", "mime_type", "size", "sha256"],
+                "required": [
+                    "name",
+                    "url",
+                    "mime_type",
+                    "size",
+                    "sha256"
+                ],
                 "title": "RealmThemeAssetData"
             },
             "RealmThemeFontFace": {
@@ -3143,7 +3556,10 @@
                         "description": "The style the file holds: `normal` or `italic`."
                     }
                 },
-                "required": ["family", "file"],
+                "required": [
+                    "family",
+                    "file"
+                ],
                 "title": "RealmThemeFontFace"
             },
             "RealmThemePatch": {
@@ -3173,7 +3589,10 @@
             "RefreshTokenRequest": {
                 "type": "object",
                 "title": "Refresh token",
-                "required": ["grant_type", "refresh_token"],
+                "required": [
+                    "grant_type",
+                    "refresh_token"
+                ],
                 "properties": {
                     "client_id": {
                         "type": "string",
@@ -3205,7 +3624,9 @@
                     },
                     "grant_type": {
                         "type": "string",
-                        "enum": ["refresh_token"]
+                        "enum": [
+                            "refresh_token"
+                        ]
                     },
                     "refresh_token": {
                         "type": "string"
@@ -3217,7 +3638,7 @@
                 "properties": {
                     "id": {
                         "type": "string",
-                        "description": "The UUID of the protected resource, used in this API\u2019s paths."
+                        "description": "The UUID of the protected resource, used in this API’s paths."
                     },
                     "realm": {
                         "type": "string",
@@ -3232,11 +3653,17 @@
                         "description": "Human readable name of the protected resource."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the resource was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the resource was last changed."
                     },
                     "scopes": {
@@ -3247,7 +3674,13 @@
                         }
                     }
                 },
-                "required": ["id", "realm", "identifier", "name", "scopes"],
+                "required": [
+                    "id",
+                    "realm",
+                    "identifier",
+                    "name",
+                    "scopes"
+                ],
                 "title": "ResourceData"
             },
             "ResourceScopeChangeData": {
@@ -3260,7 +3693,10 @@
                         "maxLength": 255
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Human readable description. Omit to keep the current description; null clears it.",
                         "maxLength": 255
                     },
@@ -3269,7 +3705,9 @@
                         "description": "Set to true to delete the scope named by value."
                     }
                 },
-                "required": ["value"],
+                "required": [
+                    "value"
+                ],
                 "title": "ResourceScopeChangeData"
             },
             "ResourceScopeData": {
@@ -3280,19 +3718,30 @@
                         "description": "Scope value, unique within its resource."
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Human readable description of the scope."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the scope was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the scope was last changed."
                     }
                 },
-                "required": ["value"],
+                "required": [
+                    "value"
+                ],
                 "title": "ResourceScopeData"
             },
             "RoleData": {
@@ -3300,7 +3749,7 @@
                 "properties": {
                     "id": {
                         "type": "string",
-                        "description": "The UUID of the role, used in this API\u2019s paths."
+                        "description": "The UUID of the role, used in this API’s paths."
                     },
                     "realm": {
                         "type": "string",
@@ -3311,7 +3760,10 @@
                         "description": "Name of the role."
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "What the role is for."
                     },
                     "kind": {
@@ -3319,7 +3771,10 @@
                         "$ref": "#/components/schemas/RoleKind"
                     },
                     "tenant": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "UUID of the tenant a `tenant` role belongs to."
                     },
                     "scopes": {
@@ -3343,21 +3798,40 @@
                         "description": "Whether the role is reconciled on deploy and cannot be changed through this API."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the role was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the role was last changed."
                     }
                 },
-                "required": ["id", "realm", "name", "kind", "scopes", "resources", "protected"],
+                "required": [
+                    "id",
+                    "realm",
+                    "name",
+                    "kind",
+                    "scopes",
+                    "resources",
+                    "protected"
+                ],
                 "title": "RoleData"
             },
             "RoleKind": {
                 "type": "string",
                 "description": "Where a role applies. A realm role is held across the whole realm. The tenant kinds only count inside a tenant: a preset is offered in every tenant of the realm without being copied, so a change to its scopes reaches all of them at once, the owner preset is the one a tenant's creator receives, and a tenant role belongs to exactly one tenant.\n",
-                "enum": ["realm", "tenant_preset", "tenant_owner", "tenant"],
+                "enum": [
+                    "realm",
+                    "tenant_preset",
+                    "tenant_owner",
+                    "tenant"
+                ],
                 "title": "RoleKind"
             },
             "SocialProviderCredentialsData": {
@@ -3369,7 +3843,10 @@
                         "maxLength": 255
                     },
                     "client_secret": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Write-only secret for Google, GitHub and OIDC. Required on creation; blank or null keeps the stored secret on update.",
                         "maxLength": 1000
                     },
@@ -3389,7 +3866,10 @@
                         "maxLength": 255
                     },
                     "private_key": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "Write-only private key for Apple. Required on creation; blank or null keeps the stored key on update.",
                         "maxLength": 8000
                     }
@@ -3428,21 +3908,40 @@
                         "description": "Callback URL to register with the upstream provider."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the provider was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the provider was last changed."
                     }
                 },
-                "required": ["id", "realm", "key", "driver", "enabled", "config", "callback_url"],
+                "required": [
+                    "id",
+                    "realm",
+                    "key",
+                    "driver",
+                    "enabled",
+                    "config",
+                    "callback_url"
+                ],
                 "title": "SocialProviderData"
             },
             "SocialProviderDriver": {
                 "type": "string",
                 "description": "The brokering drivers use-lock/server's SocialProviderRegistry ships. Each one needs a different set of credentials, which is why the stored config is a map rather than columns.\n",
-                "enum": ["google", "apple", "github", "oidc"],
+                "enum": [
+                    "google",
+                    "apple",
+                    "github",
+                    "oidc"
+                ],
                 "title": "SocialProviderDriver"
             },
             "SocialProviderPublicConfigData": {
@@ -3465,7 +3964,9 @@
                         "description": "Key ID for Apple providers."
                     }
                 },
-                "required": ["client_id"],
+                "required": [
+                    "client_id"
+                ],
                 "title": "SocialProviderPublicConfigData"
             },
             "TenantData": {
@@ -3473,7 +3974,7 @@
                 "properties": {
                     "id": {
                         "type": "string",
-                        "description": "The UUID of the tenant, used in this API\u2019s paths."
+                        "description": "The UUID of the tenant, used in this API’s paths."
                     },
                     "realm": {
                         "type": "string",
@@ -3496,15 +3997,28 @@
                         "description": "How many users belong to the tenant."
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the tenant was created."
                     },
                     "updated_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the tenant was last changed."
                     }
                 },
-                "required": ["id", "realm", "slug", "name", "personal", "members"],
+                "required": [
+                    "id",
+                    "realm",
+                    "slug",
+                    "name",
+                    "personal",
+                    "members"
+                ],
                 "title": "TenantData"
             },
             "TenantMemberData": {
@@ -3512,7 +4026,7 @@
                 "properties": {
                     "user": {
                         "type": "string",
-                        "description": "The UUID of the user, used in this API\u2019s paths."
+                        "description": "The UUID of the user, used in this API’s paths."
                     },
                     "email": {
                         "type": "string",
@@ -3531,29 +4045,49 @@
                         "minItems": 1
                     },
                     "created_at": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "When the user joined the tenant."
                     }
                 },
-                "required": ["user", "email", "name", "roles"],
+                "required": [
+                    "user",
+                    "email",
+                    "name",
+                    "roles"
+                ],
                 "title": "TenantMemberData"
             },
             "TokenEndpointAuthMethod": {
                 "type": "string",
-                "description": "RFC 7591 \u00a72 / OIDC Registration \u00a72: how a client authenticates at the token, introspection and revocation endpoints. Enforced exactly: a client registered for one method is refused when it presents another.\n",
-                "enum": ["client_secret_basic", "client_secret_post", "none"],
+                "description": "RFC 7591 §2 / OIDC Registration §2: how a client authenticates at the token, introspection and revocation endpoints. Enforced exactly: a client registered for one method is refused when it presents another.\n",
+                "enum": [
+                    "client_secret_basic",
+                    "client_secret_post",
+                    "none"
+                ],
                 "title": "TokenEndpointAuthMethod"
             },
             "TokenExchangeRequest": {
                 "type": "object",
                 "title": "Token exchange",
-                "required": ["grant_type", "subject_token", "subject_token_type"],
+                "required": [
+                    "grant_type",
+                    "subject_token",
+                    "subject_token_type"
+                ],
                 "anyOf": [
                     {
-                        "required": ["audience"]
+                        "required": [
+                            "audience"
+                        ]
                     },
                     {
-                        "required": ["resource"]
+                        "required": [
+                            "resource"
+                        ]
                     }
                 ],
                 "properties": {
@@ -3576,18 +4110,24 @@
                     },
                     "grant_type": {
                         "type": "string",
-                        "enum": ["urn:ietf:params:oauth:grant-type:token-exchange"]
+                        "enum": [
+                            "urn:ietf:params:oauth:grant-type:token-exchange"
+                        ]
                     },
                     "subject_token": {
                         "type": "string"
                     },
                     "subject_token_type": {
                         "type": "string",
-                        "enum": ["urn:ietf:params:oauth:token-type:access_token"]
+                        "enum": [
+                            "urn:ietf:params:oauth:token-type:access_token"
+                        ]
                     },
                     "requested_token_type": {
                         "type": "string",
-                        "enum": ["urn:ietf:params:oauth:token-type:access_token"]
+                        "enum": [
+                            "urn:ietf:params:oauth:token-type:access_token"
+                        ]
                     },
                     "audience": {
                         "type": "string",
@@ -3613,7 +4153,11 @@
                         "description": "The grants the client may use. Replaces the current set.",
                         "items": {
                             "type": "string",
-                            "enum": ["authorization_code", "refresh_token", "client_credentials"]
+                            "enum": [
+                                "authorization_code",
+                                "refresh_token",
+                                "client_credentials"
+                            ]
                         },
                         "minItems": 1
                     },
@@ -3638,7 +4182,10 @@
                         "description": "Whether the identity is asked to consent before the client is granted its scopes."
                     },
                     "backchannel_logout_uri": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "format": "uri",
                         "description": "Where a back-channel logout token is delivered; `null` clears it.",
                         "maxLength": 2048
@@ -3662,7 +4209,10 @@
                 "type": "object",
                 "properties": {
                     "roles": {
-                        "type": ["array", "null"],
+                        "type": [
+                            "array",
+                            "null"
+                        ],
                         "description": "UUIDs of the roles the member holds in the tenant: the realm's tenant presets and owner presets, or roles of this tenant. Replaces the current set; left out or empty, the member holds no role.",
                         "items": {
                             "type": "string"
@@ -3676,7 +4226,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "Human readable name shown to the realm\u2019s users.",
+                        "description": "Human readable name shown to the realm’s users.",
                         "maxLength": 255
                     },
                     "domain": {
@@ -3686,7 +4236,7 @@
                         "maxLength": 253
                     },
                     "settings": {
-                        "description": "Any subset of the realm\u2019s policy; settings left out keep their current value.",
+                        "description": "Any subset of the realm’s policy; settings left out keep their current value.",
                         "$ref": "#/components/schemas/RealmSettingsPatch"
                     },
                     "theme": {
@@ -3728,7 +4278,10 @@
                         "maxLength": 255
                     },
                     "description": {
-                        "type": ["string", "null"],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "description": "What the role is for.",
                         "maxLength": 1000
                     },
@@ -3804,7 +4357,10 @@
                                     }
                                 }
                             },
-                            "required": ["message", "errors"]
+                            "required": [
+                                "message",
+                                "errors"
+                            ]
                         }
                     }
                 }
@@ -3821,7 +4377,9 @@
                                     "description": "Error overview."
                                 }
                             },
-                            "required": ["message"]
+                            "required": [
+                                "message"
+                            ]
                         }
                     }
                 }
