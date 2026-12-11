@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/use-lock/lock/compare/v0.4.0...v0.5.0) (2026-12-11)
+
+
+### Features
+
+* **api:** user management endpoints ([#54](https://github.com/use-lock/lock/issues/54)) ([14501ba](https://github.com/use-lock/lock/commit/14501ba550e9e7a68c3544191c23f1ff1ef70ec7))
+* **api:** user properties and self-service /me endpoint ([#55](https://github.com/use-lock/lock/issues/55)) ([ec7cda0](https://github.com/use-lock/lock/commit/ec7cda0f27a69e84fe7791e8df066205b8d57fe2))
+* **console:** manage tenants and their members ([#56](https://github.com/use-lock/lock/issues/56)) ([c4cfc31](https://github.com/use-lock/lock/commit/c4cfc31ac34f8974d792ed8c06e58ba57dd72d20))
+
 ## [0.4.0](https://github.com/use-lock/lock/compare/v0.3.1...v0.4.0) (2026-12-11)
 
 
