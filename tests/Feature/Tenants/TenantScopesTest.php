@@ -11,10 +11,14 @@ use App\Roles\Models\Role;
 use App\Shared\Tenants\TenantScope;
 use App\Tenants\Models\Membership;
 use App\Tenants\Models\Tenant;
+use App\Tenants\Support\TenantTokenClaims;
 use Lock\Server\Shared\Scopes\Scope;
 use Lock\Server\Shared\Scopes\ScopeGrantFilter;
 use Lock\Server\Shared\Scopes\ScopeParameterPolicy;
+use Lock\Server\Tokens\Pipeline\AccessTokenApi;
+use Lock\Server\Tokens\Pipeline\AuthorizationCodeEvent;
 
+use function Tests\Helpers\realmClient;
 use function Tests\Helpers\tenancyRealm;
 
 function tenantScope(string $slug): Scope
@@ -124,4 +128,26 @@ it('keeps every scope without a user or outside tenancy', function () {
 
     expect(grantedIn($this->realm, $requested, null))->toBe(['projects:read', 'projects:write'])
         ->and(grantedIn($plain, $requested, User::factory()->for($plain)->create()))->toBe(['projects:read', 'projects:write']);
+});
+
+it('carries the active tenant and the roles held in it on the access token', function () {
+    memberOf(
+        $this->acme,
+        $this->user,
+        Role::factory()->for($this->realm)->create(['name' => 'Editor', 'kind' => RoleKind::TenantPreset]),
+        Role::factory()->for($this->realm)->create(['name' => 'Billing', 'kind' => RoleKind::TenantPreset]),
+    );
+    $client = realmClient($this->realm)->snapshot();
+
+    $claims = fn (array $scopes): array => $this->realm->runAsCurrent(function () use ($client, $scopes): array {
+        $api = new AccessTokenApi;
+        app(TenantTokenClaims::class)(new AuthorizationCodeEvent($this->user, $client, $scopes, 'authorization_code'), $api);
+
+        return $api->accessTokenClaims();
+    });
+
+    expect($claims(['openid', 'tenant:acme']))->toBe([
+        TenantTokenClaims::TENANT => ['id' => $this->acme->id, 'slug' => 'acme', 'name' => 'Acme'],
+        TenantTokenClaims::TENANT_ROLES => ['Billing', 'Editor'],
+    ])->and($claims(['openid']))->toBe([]);
 });
