@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0](https://github.com/use-lock/lock/compare/v0.3.1...v0.4.0) (2026-12-11)
+
+
+### Features
+
+* bind tokens to one active tenant and narrow scopes by tenant roles ([#49](https://github.com/use-lock/lock/issues/49)) ([11c4192](https://github.com/use-lock/lock/commit/11c41925c12aeada054ad3b27537d31442354bf5))
+* manage roles, tenant presets and tenant roles through the management API ([#51](https://github.com/use-lock/lock/issues/51)) ([4b7532c](https://github.com/use-lock/lock/commit/4b7532c5cbd5df20c675aae02620582efb70fdd3))
+* manage tenants and their members through the management API ([#50](https://github.com/use-lock/lock/issues/50)) ([5d3f265](https://github.com/use-lock/lock/commit/5d3f265573b8c8061c14a1326a850f6d63bd7286))
+* tenants, memberships and tenant role kinds ([#48](https://github.com/use-lock/lock/issues/48)) ([82b8484](https://github.com/use-lock/lock/commit/82b8484e15e1d19119a37c5273b8ca22857e0112))
+
 ## [0.3.1](https://github.com/use-lock/lock/compare/v0.3.0...v0.3.1) (2026-12-11)
 
 
