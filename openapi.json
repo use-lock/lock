@@ -2558,6 +2558,1608 @@
                 "x-group": "management"
             }
         },
+        "/v1/realms/{realm}/users": {
+            "get": {
+                "operationId": "v1.realms.users.index",
+                "summary": "List the users of a realm",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "description": "Available sorts are `name`, `email`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.",
+                        "style": "form",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "name",
+                                    "-name",
+                                    "email",
+                                    "-email",
+                                    "created_at",
+                                    "-created_at"
+                                ]
+                            }
+                        },
+                        "explode": false
+                    },
+                    {
+                        "name": "filter[name]",
+                        "in": "query",
+                        "description": "Filter by `name`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.",
+                        "style": "form",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "explode": false
+                    },
+                    {
+                        "name": "filter[email]",
+                        "in": "query",
+                        "description": "Filter by `email`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.",
+                        "style": "form",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "explode": false
+                    },
+                    {
+                        "name": "filter[blocked]",
+                        "in": "query",
+                        "description": "Filter by `blocked`.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "filter[verified]",
+                        "in": "query",
+                        "description": "Filter by `verified`.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The page number to retrieve.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "The number of items to retrieve per page.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    },
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated set of `UserData`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/UserData"
+                                            }
+                                        },
+                                        "links": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "url": {
+                                                        "type": ["string", "null"]
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": ["url", "label", "active"]
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "first_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "from": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "last_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "next_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "path": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "prev_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "to": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "first_page_url",
+                                                "from",
+                                                "last_page",
+                                                "last_page_url",
+                                                "next_page_url",
+                                                "path",
+                                                "per_page",
+                                                "prev_page_url",
+                                                "to",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": ["data", "links", "meta"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:read.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:read"]
+                    }
+                ],
+                "x-group": "management"
+            },
+            "post": {
+                "operationId": "v1.realms.users.store",
+                "description": "Without a password the user receives an invitation email with a link to choose one.",
+                "summary": "Create a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUserData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}": {
+            "get": {
+                "operationId": "v1.realms.users.show",
+                "summary": "Show a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:read.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:read"]
+                    }
+                ],
+                "x-group": "management"
+            },
+            "patch": {
+                "operationId": "v1.realms.users.update",
+                "description": "Fields left out retain their values.",
+                "summary": "Update a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateUserData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            },
+            "delete": {
+                "operationId": "v1.realms.users.destroy",
+                "description": "Their sessions end and their tokens are revoked. A person cannot delete themself.",
+                "summary": "Delete a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}/block": {
+            "put": {
+                "operationId": "v1.realms.users.block",
+                "description": "A blocked user cannot sign in, and their sessions end. A person cannot block themself.",
+                "summary": "Block a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            },
+            "delete": {
+                "operationId": "v1.realms.users.unblock",
+                "summary": "Unblock a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}/password-reset": {
+            "post": {
+                "operationId": "v1.realms.users.password-reset",
+                "description": "Answers 429 while the realm still throttles reset links for the address.",
+                "summary": "Send a password reset email",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "The email is on its way.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "An error\n\nToo many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview.",
+                                                    "examples": ["A reset link was sent recently."]
+                                                }
+                                            },
+                                            "required": ["message"]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview."
+                                                }
+                                            },
+                                            "required": ["message"]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": ["The reset link could not be sent."]
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}/verification": {
+            "post": {
+                "operationId": "v1.realms.users.verification",
+                "description": "Answers 409 when the address is already verified.",
+                "summary": "Resend the verification email",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "The email is on its way.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": ["The email address is already verified."]
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}/mfa": {
+            "delete": {
+                "operationId": "v1.realms.users.mfa.destroy",
+                "description": "Removes the user's authenticator apps, passkeys and recovery codes.",
+                "summary": "Reset multi-factor authentication",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
+        "/v1/realms/{realm}/users/{user}/sessions": {
+            "delete": {
+                "operationId": "v1.realms.users.sessions.destroy",
+                "description": "Signs the user out everywhere and revokes the tokens issued to those sessions.",
+                "summary": "End all sessions of a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant users:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["users:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
         "/v1/realms/{realm}/clients": {
             "get": {
                 "operationId": "v1.realms.clients.index",
@@ -5579,6 +7181,393 @@
                 "x-group": "management"
             }
         },
+        "/v1/realms/{realm}/users/{user}/roles": {
+            "get": {
+                "operationId": "v1.realms.users.roles.index",
+                "description": "Roles a user holds in a tenant are listed with the tenant's members.",
+                "summary": "List the realm-wide roles of a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "description": "Available sorts are `name`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.",
+                        "style": "form",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": ["name", "-name", "created_at", "-created_at"]
+                            }
+                        },
+                        "explode": false
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The page number to retrieve.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "The number of items to retrieve per page.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    },
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated set of `RoleData`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/RoleData"
+                                            }
+                                        },
+                                        "links": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "url": {
+                                                        "type": ["string", "null"]
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": ["url", "label", "active"]
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "first_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "from": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "last_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "next_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "path": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "prev_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "to": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "first_page_url",
+                                                "from",
+                                                "last_page",
+                                                "last_page_url",
+                                                "next_page_url",
+                                                "path",
+                                                "per_page",
+                                                "prev_page_url",
+                                                "to",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": ["data", "links", "meta"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant roles:read.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["roles:read"]
+                    }
+                ],
+                "x-group": "management"
+            },
+            "put": {
+                "operationId": "v1.realms.users.roles.update",
+                "description": "Only realm-wide roles of the user's realm can be assigned. A person cannot change their own roles.",
+                "summary": "Replace the realm-wide roles of a user",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SyncUserRolesData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "No content",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": ["A person cannot change their own roles."]
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant roles:write.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["roles:write"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
         "/v1/realms/{realm}/tenants": {
             "get": {
                 "operationId": "v1.realms.tenants.index",
@@ -7261,6 +9250,248 @@
                 "x-group": "management"
             }
         },
+        "/v1/realms/{realm}/users/{user}/tenants": {
+            "get": {
+                "operationId": "v1.realms.users.tenants.index",
+                "summary": "List the tenants a user belongs to",
+                "tags": ["Management API"],
+                "parameters": [
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "description": "Available sorts are `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-created_at`.",
+                        "style": "form",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": ["created_at", "-created_at"]
+                            }
+                        },
+                        "explode": false
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "The page number to retrieve.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "The number of items to retrieve per page.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    },
+                    {
+                        "name": "realm",
+                        "in": "path",
+                        "required": true,
+                        "description": "The realm slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated set of `UserMembershipData`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/UserMembershipData"
+                                            }
+                                        },
+                                        "links": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "url": {
+                                                        "type": ["string", "null"]
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": ["url", "label", "active"]
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "first_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "from": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "last_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "next_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "path": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "prev_page_url": {
+                                                    "type": ["string", "null"]
+                                                },
+                                                "to": {
+                                                    "type": ["integer", "null"],
+                                                    "minimum": 1
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "first_page_url",
+                                                "from",
+                                                "last_page",
+                                                "last_page_url",
+                                                "next_page_url",
+                                                "path",
+                                                "per_page",
+                                                "prev_page_url",
+                                                "to",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": ["data", "links", "meta"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "description": "The access token is missing, expired, or not addressed to this API.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["invalid_token"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The access token does not grant tenants:read.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "The RFC 6749 error code.",
+                                            "enum": ["insufficient_scope"]
+                                        },
+                                        "error_description": {
+                                            "type": "string",
+                                            "description": "A human readable explanation."
+                                        }
+                                    },
+                                    "required": ["error", "error_description"]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                },
+                "security": [
+                    {
+                        "oauth2": ["tenants:read"]
+                    }
+                ],
+                "x-group": "management"
+            }
+        },
         "/oauth/token": {
             "post": {
                 "operationId": "oidc.token.post",
@@ -8342,6 +10573,148 @@
                 "x-group": "auth"
             }
         },
+        "/v1/me": {
+            "get": {
+                "operationId": "account.show",
+                "description": "Send a user access token of this realm that carries the `account` scope. Service tokens are rejected.",
+                "summary": "Read the authenticated user",
+                "tags": ["User"],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccountData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                },
+                "x-group": "auth",
+                "security": [
+                    {
+                        "protocolBearer": []
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "account.update",
+                "description": "Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.",
+                "summary": "Update the authenticated user",
+                "tags": ["User"],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateAccountData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccountData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                },
+                "x-group": "auth",
+                "security": [
+                    {
+                        "protocolBearer": []
+                    }
+                ]
+            }
+        },
         "/.well-known/openid-configuration": {
             "get": {
                 "operationId": "oidc.discovery.get",
@@ -8675,6 +11048,53 @@
             }
         },
         "schemas": {
+            "AccountData": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The subject identifier of the user."
+                    },
+                    "realm": {
+                        "type": "string",
+                        "description": "The slug of the realm the user belongs to."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Display name."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address."
+                    },
+                    "email_verified_at": {
+                        "type": ["string", "null"],
+                        "description": "When the email address was verified."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone."
+                    },
+                    "properties": {
+                        "type": "string",
+                        "description": "Free-form JSON object the user and administrators keep on the account."
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was created."
+                    },
+                    "updated_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was last changed."
+                    }
+                },
+                "required": ["id", "realm", "name", "email", "properties"],
+                "title": "AccountData"
+            },
             "AuthorizationCodeRequest": {
                 "type": "object",
                 "title": "Authorization code",
@@ -9172,6 +11592,47 @@
                     "name"
                 ],
                 "title": "CreateTenantData"
+            },
+            "CreateUserData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user.",
+                        "maxLength": 255
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Email address, unique within the realm.",
+                        "maxLength": 255
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Initial password, checked against the realm's password policy. Without one the user is invited by email to choose their own."
+                    },
+                    "verified": {
+                        "type": "boolean",
+                        "description": "Whether the email address counts as verified."
+                    },
+                    "locale": {
+                        "type": "string",
+                        "description": "Preferred language, one of the locales Lock ships."
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "Preferred IANA time zone."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "Free-form JSON object for the application's own user properties, at most 16 KB.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": ["name", "email"],
+                "title": "CreateUserData"
             },
             "CreatedClientData": {
                 "type": "object",
@@ -10908,6 +13369,15 @@
                 ],
                 "title": "SocialProviderPublicConfigData"
             },
+            "SyncUserRolesData": {
+                "type": "object",
+                "properties": {
+                    "roles": {
+                        "type": "object"
+                    }
+                },
+                "title": "SyncUserRolesData"
+            },
             "TenantData": {
                 "type": "object",
                 "properties": {
@@ -11074,6 +13544,32 @@
                     }
                 },
                 "description": "actor_token and actor_token_type are unsupported. Additional grant parameters may be consumed by configured token-exchange extensions."
+            },
+            "UpdateAccountData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name.",
+                        "maxLength": 255
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language, one of the locales Lock ships. `null` falls back to the default."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone. `null` falls back to the default."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "A JSON merge patch (RFC 7396) for the properties: keys set to `null` are removed, objects merge, other values replace.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "title": "UpdateAccountData"
             },
             "UpdateClientData": {
                 "type": "object",
@@ -11271,9 +13767,156 @@
                     }
                 },
                 "title": "UpdateTenantData"
+            },
+            "UpdateUserData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user.",
+                        "maxLength": 255
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Email address, unique within the realm.",
+                        "maxLength": 255
+                    },
+                    "verified": {
+                        "type": "boolean",
+                        "description": "Whether the email address counts as verified."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language, one of the locales Lock ships. `null` falls back to the default."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone. `null` falls back to the default."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "A JSON merge patch (RFC 7396) for the user's properties: keys set to `null` are removed, objects merge, other values replace.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "title": "UpdateUserData"
+            },
+            "UserData": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The UUID of the user, used in this API\u2019s paths."
+                    },
+                    "realm": {
+                        "type": "string",
+                        "description": "The slug of the realm the user belongs to."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address of the user."
+                    },
+                    "email_verified_at": {
+                        "type": ["string", "null"],
+                        "description": "When the email address was verified."
+                    },
+                    "blocked_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was blocked. A blocked user cannot sign in."
+                    },
+                    "mfa": {
+                        "type": "boolean",
+                        "description": "Whether the user has a confirmed authenticator app or a passkey."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone."
+                    },
+                    "roles": {
+                        "type": "array",
+                        "description": "Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "properties": {
+                        "type": "string",
+                        "description": "Free-form JSON object the user and administrators keep on the account."
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was created."
+                    },
+                    "updated_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was last changed."
+                    }
+                },
+                "required": ["id", "realm", "name", "email", "mfa", "roles", "properties"],
+                "title": "UserData"
+            },
+            "UserMembershipData": {
+                "type": "object",
+                "properties": {
+                    "tenant": {
+                        "type": "string",
+                        "description": "The UUID of the tenant, used in this API\u2019s paths."
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "Slug that names the tenant in the `tenant:{slug}` scope."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Human readable name of the tenant."
+                    },
+                    "roles": {
+                        "type": "array",
+                        "description": "Roles the user holds in the tenant, sorted by name.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user joined the tenant."
+                    }
+                },
+                "required": ["tenant", "slug", "name", "roles"],
+                "title": "UserMembershipData"
             }
         },
         "responses": {
+            "AuthenticationException": {
+                "description": "Unauthenticated",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": ["message"]
+                        }
+                    }
+                }
+            },
             "ValidationException": {
                 "description": "Validation error",
                 "content": {
