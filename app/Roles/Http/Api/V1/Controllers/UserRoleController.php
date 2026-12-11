@@ -45,7 +45,7 @@ final readonly class UserRoleController
 
         abort_if(RequestUser::of($request)?->is($user) === true, SymfonyResponse::HTTP_CONFLICT, 'A person cannot change their own roles.');
 
-        $roleIds = array_values(array_unique(array_map(strval(...), $data->roles)));
+        $roleIds = array_values(array_unique(array_map(strval(...), $data->roles ?? [])));
 
         if ($realm->roles()->realmWide()->whereKey($roleIds)->count() !== count($roleIds)) {
             throw ValidationException::withMessages(['roles' => [__('validation.exists', ['attribute' => 'roles'])]]);
