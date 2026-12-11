@@ -3,28 +3,52 @@ declare(strict_types=1);
 
 namespace App\Auth\Actions;
 
+use App\Auth\Data\UpdateUserData;
 use App\Auth\Enums\UserAdminEvent;
 use App\Auth\Models\User;
+use App\Auth\Support\UserLocales;
 use App\Shared\Audit\Audit;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final class UpdateRealmUser
 {
     public function handle(User $user, string $name, string $email, bool $verified): void
     {
-        DB::transaction(function () use ($user, $name, $email, $verified): void {
-            $before = ['name' => $user->name, 'email' => $user->email, 'verified' => $user->hasVerifiedEmail()];
+        $this->apply($user, ['name' => $name, 'email' => $email, 'verified' => $verified]);
+    }
 
-            $user->forceFill([
-                'name' => $name,
-                'email' => $email,
-                'email_verified_at' => $verified ? ($user->email_verified_at ?? now()) : null,
-            ])->save();
+    /** Fields the payload leaves out retain their values. */
+    public function fromData(User $user, UpdateUserData $data): void
+    {
+        $attributes = $data->toAttributes(only: ['name', 'email', 'verified', 'locale', 'timezone']);
+        UpdateUserData::validate($attributes);
+        Validator::make($attributes, [
+            'email' => [Rule::unique(User::class, 'email')->where('realm_id', $user->realm_id)->ignore($user->id)],
+            'locale' => ['nullable', Rule::in(UserLocales::all())],
+        ])->validate();
 
-            $after = ['name' => $user->name, 'email' => $user->email, 'verified' => $user->hasVerifiedEmail()];
+        $this->apply($user, $attributes);
+    }
+
+    /** @param array<string, mixed> $attributes */
+    private function apply(User $user, array $attributes): void
+    {
+        DB::transaction(function () use ($user, $attributes): void {
+            $before = $this->snapshot($user);
+
+            $fill = array_intersect_key($attributes, array_flip(['name', 'email', 'locale', 'timezone']));
+
+            if (array_key_exists('verified', $attributes)) {
+                $fill['email_verified_at'] = $attributes['verified'] === true ? ($user->email_verified_at ?? now()) : null;
+            }
+
+            $user->forceFill($fill)->save();
+
             $changes = [];
 
-            foreach ($after as $field => $value) {
+            foreach ($this->snapshot($user) as $field => $value) {
                 if ($value !== $before[$field]) {
                     $changes[$field] = ['old' => $before[$field], 'new' => $value];
                 }
@@ -34,5 +58,17 @@ final class UpdateRealmUser
                 Audit::record(UserAdminEvent::UserUpdated, $user, context: ['changes' => $changes]);
             }
         });
+    }
+
+    /** @return array<string, mixed> */
+    private function snapshot(User $user): array
+    {
+        return [
+            'name' => $user->name,
+            'email' => $user->email,
+            'verified' => $user->hasVerifiedEmail(),
+            'locale' => $user->locale,
+            'timezone' => $user->timezone,
+        ];
     }
 }
