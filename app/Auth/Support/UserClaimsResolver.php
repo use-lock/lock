@@ -6,8 +6,8 @@ namespace App\Auth\Support;
 
 use App\Auth\Models\User;
 use App\Shared\Auth\AccountScope;
-use Lock\Server\Shared\Scopes\ClaimSet;
 use Lock\Server\Shared\Scopes\ClaimsAudience;
+use Lock\Server\Shared\Scopes\ClaimSet;
 use Lock\Server\Shared\Scopes\ClaimsRequest;
 use Lock\Server\Shared\Scopes\ClaimsResolver;
 
