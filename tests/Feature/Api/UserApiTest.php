@@ -240,6 +240,7 @@ it('creates a user with properties and merges a patch into them', function () {
         ->assertJsonMissingPath('data.properties.seats');
 
     expect(User::query()->findOrFail($id)->properties)->toBe(['plan' => 'pro', 'flags' => ['beta' => true]]);
+});
 
 it('refuses to block, delete or change the roles of the person behind the token', function () {
     provisionManagementApi();
