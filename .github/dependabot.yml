@@ -21,6 +21,12 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 5
+    ignore:
+      # 5.3 binds its HTTP server to port 0 and learns the real port in start(),
+      # which Lattice's KeepsBrowserConnectionsAlive bypasses, so every visit
+      # goes to port 0. Lift once Lattice reads the bound port.
+      - dependency-name: "pestphp/pest-plugin-browser"
+        versions: ["5.3.x"]
     groups:
       composer:
         patterns:
