@@ -36,6 +36,10 @@ enum ManagementScope: string
 
     case ResourcesWrite = 'resources:write';
 
+    case TenantsRead = 'tenants:read';
+
+    case TenantsWrite = 'tenants:write';
+
     case AdminEventsRead = 'admin-events:read';
 
     case UserEventsRead = 'user-events:read';
@@ -55,6 +59,8 @@ enum ManagementScope: string
             self::RolesWrite => 'Create, edit and delete roles, and assign them to users.',
             self::ResourcesRead => 'Read the protected resources of a realm and their scopes.',
             self::ResourcesWrite => 'Create, edit and delete protected resources and their scopes.',
+            self::TenantsRead => 'Read the tenants of a realm and their members.',
+            self::TenantsWrite => 'Create, edit and delete tenants, and manage their members and roles.',
             self::AdminEventsRead => 'Read the trail of what administrators changed.',
             self::UserEventsRead => 'Read the sign-in, multi-factor and token events of a realm.',
         };

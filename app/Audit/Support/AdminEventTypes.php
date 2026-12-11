@@ -9,6 +9,7 @@ use App\Realms\Enums\RealmAdminEvent;
 use App\Resources\Enums\ResourceAdminEvent;
 use App\Roles\Enums\RoleAdminEvent;
 use App\Shared\Audit\Contracts\AdminEventType;
+use App\Tenants\Enums\TenantAdminEvent;
 use App\Shared\Audit\Enums\AdminEventCategory;
 use BackedEnum;
 
@@ -25,6 +26,7 @@ final class AdminEventTypes
         AdminEventCategory::Client->value => ClientAdminEvent::class,
         AdminEventCategory::Role->value => RoleAdminEvent::class,
         AdminEventCategory::Resource->value => ResourceAdminEvent::class,
+        AdminEventCategory::Tenant->value => TenantAdminEvent::class,
     ];
 
     /**
