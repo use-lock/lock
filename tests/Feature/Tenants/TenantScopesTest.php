@@ -54,6 +54,22 @@ function roleGranting(Realm $realm, RoleKind $kind, ResourceScope ...$scopes): R
     return $role;
 }
 
+/**
+ * @param  list<string>  $scopes
+ * @return array<string, mixed>
+ */
+function tenantClaims(Realm $realm, User $user, array $scopes): array
+{
+    $client = realmClient($realm)->snapshot();
+
+    return $realm->runAsCurrent(function () use ($client, $user, $scopes): array {
+        $api = new AccessTokenApi;
+        app(TenantTokenClaims::class)(new AuthorizationCodeEvent($user, $client, $scopes, 'authorization_code'), $api);
+
+        return $api->accessTokenClaims();
+    });
+}
+
 beforeEach(function () {
     $this->realm = tenancyRealm();
     $this->resource = Resource::factory()->for($this->realm)->create();
@@ -137,17 +153,9 @@ it('carries the active tenant and the roles held in it on the access token', fun
         Role::factory()->for($this->realm)->create(['name' => 'Editor', 'kind' => RoleKind::TenantPreset]),
         Role::factory()->for($this->realm)->create(['name' => 'Billing', 'kind' => RoleKind::TenantPreset]),
     );
-    $client = realmClient($this->realm)->snapshot();
 
-    $claims = fn (array $scopes): array => $this->realm->runAsCurrent(function () use ($client, $scopes): array {
-        $api = new AccessTokenApi;
-        app(TenantTokenClaims::class)(new AuthorizationCodeEvent($this->user, $client, array_values($scopes), 'authorization_code'), $api);
-
-        return $api->accessTokenClaims();
-    });
-
-    expect($claims(['openid', 'tenant:acme']))->toBe([
+    expect(tenantClaims($this->realm, $this->user, ['openid', 'tenant:acme']))->toBe([
         TenantTokenClaims::TENANT => ['id' => $this->acme->id, 'slug' => 'acme', 'name' => 'Acme'],
         TenantTokenClaims::TENANT_ROLES => ['Billing', 'Editor'],
-    ])->and($claims(['openid']))->toBe([]);
+    ])->and(tenantClaims($this->realm, $this->user, ['openid']))->toBe([]);
 });
