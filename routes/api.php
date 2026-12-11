@@ -4,14 +4,17 @@ declare(strict_types=1);
 use App\Admin\Enums\ApiResource;
 use App\Admin\Enums\ManagementScope;
 use App\Admin\Http\Middleware\EnsureScopes;
+use App\Auth\Http\Api\V1\Controllers\UserController;
 use App\Clients\Http\Api\V1\Controllers\ClientController;
 use App\Realms\Http\Api\V1\Controllers\RealmController;
 use App\Realms\Http\Api\V1\Controllers\RealmThemeAssetController;
 use App\Realms\Http\Api\V1\Controllers\SocialProviderController;
 use App\Resources\Http\Api\V1\Controllers\ResourceController;
 use App\Roles\Http\Api\V1\Controllers\RoleController;
+use App\Roles\Http\Api\V1\Controllers\UserRoleController;
 use App\Tenants\Http\Api\V1\Controllers\TenantController;
 use App\Tenants\Http\Api\V1\Controllers\TenantMemberController;
+use App\Tenants\Http\Api\V1\Controllers\UserTenantController;
 use Illuminate\Support\Facades\Route;
 use Lock\Server\Tokens\Http\Middleware\CheckAudience;
 
@@ -56,6 +59,23 @@ Route::prefix('v1')
                 Route::delete('realms/{realm}/social-providers/{social_provider}', [SocialProviderController::class, 'destroy'])->name('realms.social-providers.destroy');
             });
 
+            Route::middleware(EnsureScopes::using(ManagementScope::UsersRead))->group(function (): void {
+                Route::get('realms/{realm}/users', [UserController::class, 'index'])->name('realms.users.index');
+                Route::get('realms/{realm}/users/{user}', [UserController::class, 'show'])->name('realms.users.show');
+            });
+
+            Route::middleware(EnsureScopes::using(ManagementScope::UsersWrite))->group(function (): void {
+                Route::post('realms/{realm}/users', [UserController::class, 'store'])->name('realms.users.store');
+                Route::patch('realms/{realm}/users/{user}', [UserController::class, 'update'])->name('realms.users.update');
+                Route::delete('realms/{realm}/users/{user}', [UserController::class, 'destroy'])->name('realms.users.destroy');
+                Route::put('realms/{realm}/users/{user}/block', [UserController::class, 'block'])->name('realms.users.block');
+                Route::delete('realms/{realm}/users/{user}/block', [UserController::class, 'unblock'])->name('realms.users.unblock');
+                Route::post('realms/{realm}/users/{user}/password-reset', [UserController::class, 'sendPasswordReset'])->name('realms.users.password-reset');
+                Route::post('realms/{realm}/users/{user}/verification', [UserController::class, 'resendVerification'])->name('realms.users.verification');
+                Route::delete('realms/{realm}/users/{user}/mfa', [UserController::class, 'resetMfa'])->name('realms.users.mfa.destroy');
+                Route::delete('realms/{realm}/users/{user}/sessions', [UserController::class, 'endSessions'])->name('realms.users.sessions.destroy');
+            });
+
             Route::middleware(EnsureScopes::using(ManagementScope::ClientsRead))->group(function (): void {
                 Route::get('realms/{realm}/clients', [ClientController::class, 'index'])->name('realms.clients.index');
                 Route::get('realms/{realm}/clients/{client}', [ClientController::class, 'show'])->name('realms.clients.show');
@@ -83,12 +103,14 @@ Route::prefix('v1')
             Route::middleware(EnsureScopes::using(ManagementScope::RolesRead))->group(function (): void {
                 Route::get('realms/{realm}/roles', [RoleController::class, 'index'])->name('realms.roles.index');
                 Route::get('realms/{realm}/roles/{role}', [RoleController::class, 'show'])->name('realms.roles.show');
+                Route::get('realms/{realm}/users/{user}/roles', [UserRoleController::class, 'index'])->name('realms.users.roles.index');
             });
 
             Route::middleware(EnsureScopes::using(ManagementScope::RolesWrite))->group(function (): void {
                 Route::post('realms/{realm}/roles', [RoleController::class, 'store'])->name('realms.roles.store');
                 Route::patch('realms/{realm}/roles/{role}', [RoleController::class, 'update'])->name('realms.roles.update');
                 Route::delete('realms/{realm}/roles/{role}', [RoleController::class, 'destroy'])->name('realms.roles.destroy');
+                Route::put('realms/{realm}/users/{user}/roles', [UserRoleController::class, 'update'])->name('realms.users.roles.update');
             });
 
             Route::middleware(EnsureScopes::using(ManagementScope::TenantsRead))->group(function (): void {
@@ -96,6 +118,7 @@ Route::prefix('v1')
                 Route::get('realms/{realm}/tenants/{tenant}', [TenantController::class, 'show'])->name('realms.tenants.show');
                 Route::get('realms/{realm}/tenants/{tenant}/members', [TenantMemberController::class, 'index'])->name('realms.tenants.members.index');
                 Route::get('realms/{realm}/tenants/{tenant}/members/{user}', [TenantMemberController::class, 'show'])->name('realms.tenants.members.show');
+                Route::get('realms/{realm}/users/{user}/tenants', [UserTenantController::class, 'index'])->name('realms.users.tenants.index');
             });
 
             Route::middleware(EnsureScopes::using(ManagementScope::TenantsWrite))->group(function (): void {
