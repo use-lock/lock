@@ -30,7 +30,7 @@ runs:
   using: composite
   steps:
     - if: inputs.build_php == 'true'
-      uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
       with:
         php-version: ${{ inputs.php_version }}
         tools: composer:v2
@@ -63,7 +63,7 @@ runs:
         php artisan key:generate
 
     - if: inputs.install_js == 'true' || inputs.build_js == 'true'
-      uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '24'
         cache: npm

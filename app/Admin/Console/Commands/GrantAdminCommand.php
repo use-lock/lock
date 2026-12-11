@@ -17,8 +17,7 @@ final class GrantAdminCommand extends Command
 {
     public function handle(GrantSuperAdmin $grant): int
     {
-        $emailArgument = $this->argument('email');
-        $email = is_string($emailArgument) ? $emailArgument : '';
+        $email = $this->argument('email');
 
         // Instance admins live in the master realm, and an address is only
         // unique within a realm.
