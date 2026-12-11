@@ -8,10 +8,10 @@ use Bambamboole\Spectacular\Attributes\SpecProperty;
 
 final class SyncUserRolesData extends ApiData
 {
-    /** @param list<string> $roles */
+    /** @param list<string>|null $roles */
     public function __construct(
-        #[SpecProperty('UUIDs of the realm-wide roles the user holds afterwards. Roles left out are taken away.')]
-        public array $roles,
+        #[SpecProperty('UUIDs of the realm-wide roles the user holds afterwards. Roles left out are taken away; an empty list takes all of them away.')]
+        public ?array $roles = null,
     ) {}
 
     /** @return array<string, list<string>> */
