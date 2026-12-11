@@ -23,7 +23,7 @@
         "sentry/sentry-laravel": "^4.31",
         "spatie/laravel-data": "^4.23.1",
         "use-lock/client-laravel": "^0.3",
-        "use-lock/server": "^0.3.1"
+        "use-lock/server": "^0.3.2"
     },
     "require-dev": {
         "driftingly/rector-laravel": "^2.7.3",

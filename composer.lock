@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8f60b115c1b8f3d188d643b5c6f7c234",
+    "content-hash": "ceb5129eb27e18cfead85f9c8170e2fa",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2279,30 +2279,30 @@
         },
         {
             "name": "laravel/passkeys",
-            "version": "v0.2.1",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/passkeys-server.git",
-                "reference": "a76656ada41b2b4a591f075eddae5ddc67e8ab9c"
+                "reference": "2e7f893429d35acff45ac16d05ddcf883372a20e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/passkeys-server/zipball/a76656ada41b2b4a591f075eddae5ddc67e8ab9c",
-                "reference": "a76656ada41b2b4a591f075eddae5ddc67e8ab9c",
+                "url": "https://api.github.com/repos/laravel/passkeys-server/zipball/2e7f893429d35acff45ac16d05ddcf883372a20e",
+                "reference": "2e7f893429d35acff45ac16d05ddcf883372a20e",
                 "shasum": ""
             },
             "require": {
-                "illuminate/contracts": "^11.0|^12.0|^13.0",
-                "illuminate/database": "^11.0|^12.0|^13.0",
-                "illuminate/http": "^11.0|^12.0|^13.0",
-                "illuminate/routing": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/routing": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
                 "php": "^8.2",
                 "web-auth/webauthn-lib": "5.3.x"
             },
             "require-dev": {
                 "laravel/pint": "^1.28.0",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "orchestra/testbench": "^10.0|^11.0",
                 "pestphp/pest": "^3.0|^4.0",
                 "phpstan/phpstan": "^2.0",
                 "rector/rector": "^2.3"
@@ -2343,8 +2343,8 @@
                 "issues": "https://github.com/laravel/passkeys-server/issues",
                 "source": "https://github.com/laravel/passkeys-server"
             },
-            "time": "2026-05-18T16:26:00+00:00",
-            "published-time": "2026-05-18T16:26:25+00:00"
+            "time": "2026-11-10T16:14:06+00:00",
+            "published-time": "2026-11-10T16:14:44+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -10710,16 +10710,16 @@
         },
         {
             "name": "use-lock/server",
-            "version": "0.3.1",
+            "version": "0.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/use-lock/server.git",
-                "reference": "cd232945d7b0eecc2c13344fbd3c8d62ece4dce4"
+                "reference": "286370c50cf699a82ce6c33f4c22674e204d9d4f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/use-lock/server/zipball/cd232945d7b0eecc2c13344fbd3c8d62ece4dce4",
-                "reference": "cd232945d7b0eecc2c13344fbd3c8d62ece4dce4",
+                "url": "https://api.github.com/repos/use-lock/server/zipball/286370c50cf699a82ce6c33f4c22674e204d9d4f",
+                "reference": "286370c50cf699a82ce6c33f4c22674e204d9d4f",
                 "shasum": ""
             },
             "require": {
@@ -10737,7 +10737,7 @@
                 "illuminate/support": "^13.0",
                 "illuminate/validation": "^13.0",
                 "illuminate/view": "^13.0",
-                "laravel/passkeys": "^0.2.1",
+                "laravel/passkeys": "^0.3.0",
                 "lattice-php/lattice": ">=0.77 <1.0",
                 "lcobucci/clock": "^3.2",
                 "lcobucci/jwt": "^5.0",
@@ -10806,8 +10806,8 @@
                 "issues": "https://github.com/use-lock/server/issues",
                 "source": "https://github.com/use-lock/server"
             },
-            "time": "2026-11-03T14:57:34+00:00",
-            "published-time": "2026-11-03T14:57:48+00:00"
+            "time": "2026-12-11T11:33:22+00:00",
+            "published-time": "2026-12-11T11:33:35+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
