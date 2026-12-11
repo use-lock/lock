@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/use-lock/lock/compare/v0.3.0...v0.3.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* update dependencies and use-lock/server to 0.3.2 ([#47](https://github.com/use-lock/lock/issues/47)) ([ed3f81e](https://github.com/use-lock/lock/commit/ed3f81e14aff21e40b991079f90e6803561dd3d6))
+* update use-lock/server to 0.3.1 ([#38](https://github.com/use-lock/lock/issues/38)) ([0d0c1be](https://github.com/use-lock/lock/commit/0d0c1be9c7310cefc0e7b9edbc5017604a2d7d30))
+
 ## [0.3.0](https://github.com/use-lock/lock/compare/v0.2.0...v0.3.0) (2026-11-03)
 
 
