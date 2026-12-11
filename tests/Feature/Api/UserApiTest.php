@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
+use App\Admin\Enums\ApiResource;
 use App\Admin\Enums\ManagementScope;
+use App\Admin\ManagementApi;
 use App\Audit\Models\AdminEvent;
 use App\Auth\Enums\UserAdminEvent;
 use App\Auth\Models\User;
@@ -14,7 +16,9 @@ use App\Tenants\Models\Membership;
 use App\Tenants\Models\Tenant;
 use Illuminate\Support\Facades\Notification;
 
+use function Tests\Helpers\globalAdminWith;
 use function Tests\Helpers\managementApiToken;
+use function Tests\Helpers\provisionManagementApi;
 use function Tests\Helpers\realmUrl;
 use function Tests\Helpers\tenancyRealm;
 
@@ -126,12 +130,12 @@ it('blocks, unblocks and deletes a user', function () {
     $user = User::factory()->for($this->realm)->create();
     $token = managementApiToken($this, ManagementScope::UsersRead, ManagementScope::UsersWrite);
 
-    $this->withToken($token)->postJson(usersUrl($this->realm, "{$user->id}/block"))
+    $this->withToken($token)->putJson(usersUrl($this->realm, "{$user->id}/block"))
         ->assertOk()->assertJsonPath('data.blocked_at', fn (?string $value): bool => $value !== null);
     expect($user->refresh()->isBlocked())->toBeTrue();
     auth()->forgetGuards();
 
-    $this->withToken($token)->postJson(usersUrl($this->realm, "{$user->id}/unblock"))
+    $this->withToken($token)->deleteJson(usersUrl($this->realm, "{$user->id}/block"))
         ->assertOk()->assertJsonPath('data.blocked_at', null);
     auth()->forgetGuards();
 
@@ -236,4 +240,20 @@ it('creates a user with properties and merges a patch into them', function () {
         ->assertJsonMissingPath('data.properties.seats');
 
     expect(User::query()->findOrFail($id)->properties)->toBe(['plan' => 'pro', 'flags' => ['beta' => true]]);
+
+it('refuses to block, delete or change the roles of the person behind the token', function () {
+    provisionManagementApi();
+    $scopes = [ManagementScope::UsersRead, ManagementScope::UsersWrite, ManagementScope::RolesRead, ManagementScope::RolesWrite];
+    $admin = globalAdminWith(...$scopes);
+    $token = $this->issueTokenFor($admin, scopes: array_column($scopes, 'value'), audience: [app(ManagementApi::class)->audience(ApiResource::Management)]);
+    $master = Realm::master();
+
+    $this->withToken($token)->putJson(usersUrl($master, "{$admin->id}/block"))->assertConflict();
+    auth()->forgetGuards();
+    $this->withToken($token)->deleteJson(usersUrl($master, $admin->id))->assertConflict();
+    auth()->forgetGuards();
+    $this->withToken($token)->putJson(usersUrl($master, "{$admin->id}/roles"), ['roles' => []])->assertConflict();
+
+    expect($admin->refresh()->isBlocked())->toBeFalse()
+        ->and($admin->roles()->count())->toBe(1);
 });

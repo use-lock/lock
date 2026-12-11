@@ -72,8 +72,8 @@ Route::prefix('v1')
                 Route::post('realms/{realm}/users', [UserController::class, 'store'])->name('realms.users.store');
                 Route::patch('realms/{realm}/users/{user}', [UserController::class, 'update'])->name('realms.users.update');
                 Route::delete('realms/{realm}/users/{user}', [UserController::class, 'destroy'])->name('realms.users.destroy');
-                Route::post('realms/{realm}/users/{user}/block', [UserController::class, 'block'])->name('realms.users.block');
-                Route::post('realms/{realm}/users/{user}/unblock', [UserController::class, 'unblock'])->name('realms.users.unblock');
+                Route::put('realms/{realm}/users/{user}/block', [UserController::class, 'block'])->name('realms.users.block');
+                Route::delete('realms/{realm}/users/{user}/block', [UserController::class, 'unblock'])->name('realms.users.unblock');
                 Route::post('realms/{realm}/users/{user}/password-reset', [UserController::class, 'sendPasswordReset'])->name('realms.users.password-reset');
                 Route::post('realms/{realm}/users/{user}/verification', [UserController::class, 'resendVerification'])->name('realms.users.verification');
                 Route::delete('realms/{realm}/users/{user}/mfa', [UserController::class, 'resetMfa'])->name('realms.users.mfa.destroy');
