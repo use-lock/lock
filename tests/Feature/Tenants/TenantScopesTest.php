@@ -139,10 +139,9 @@ it('carries the active tenant and the roles held in it on the access token', fun
     );
     $client = realmClient($this->realm)->snapshot();
 
-    /** @param  list<string>  $scopes */
     $claims = fn (array $scopes): array => $this->realm->runAsCurrent(function () use ($client, $scopes): array {
         $api = new AccessTokenApi;
-        app(TenantTokenClaims::class)(new AuthorizationCodeEvent($this->user, $client, $scopes, 'authorization_code'), $api);
+        app(TenantTokenClaims::class)(new AuthorizationCodeEvent($this->user, $client, array_values($scopes), 'authorization_code'), $api);
 
         return $api->accessTokenClaims();
     });
