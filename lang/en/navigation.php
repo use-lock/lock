@@ -13,6 +13,7 @@ return [
     'realms' => 'Realms',
     'resources' => 'Resources',
     'roles' => 'Roles',
+    'tenants' => 'Tenants',
     'settings' => 'Settings',
     'toggle-sidebar' => 'Toggle sidebar',
     'users' => 'Users',
