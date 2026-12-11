@@ -20,6 +20,7 @@ use App\Resources\Models\ResourceScope;
 use App\Roles\Enums\RoleAdminEvent;
 use App\Roles\Enums\RoleKind;
 use App\Roles\Models\Role;
+use App\Tenants\Enums\TenantAdminEvent;
 use App\Tenants\Models\Membership;
 use App\Tenants\Models\Tenant;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -171,6 +172,7 @@ function architecturePublicTypes(): array
         RealmAdminEvent::class,
         ResourceAdminEvent::class,
         RoleAdminEvent::class,
+        TenantAdminEvent::class,
     ];
 }
 

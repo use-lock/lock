@@ -25,7 +25,9 @@ final readonly class UpdateMembership
 {
     public function handle(Tenant $tenant, User $user, UpdateMembershipData $data): Membership
     {
-        Validator::make(['roles' => $data->roles], [
+        $roles = $data->roles ?? [];
+
+        Validator::make(['roles' => $roles], [
             'roles' => ['array'],
             'roles.*' => ['bail', 'string', 'uuid', 'distinct', Rule::exists(Role::class, 'id')->where(
                 fn (Builder $query): Builder => $query->where('realm_id', $tenant->realm_id)->where(
@@ -35,9 +37,9 @@ final readonly class UpdateMembership
             )],
         ])->validate();
 
-        return DB::transaction(function () use ($tenant, $user, $data): Membership {
+        return DB::transaction(function () use ($tenant, $user, $roles): Membership {
             $membership = $tenant->memberships()->firstOrCreate(['user_id' => $user->id]);
-            $membership->roles()->sync($data->roles);
+            $membership->roles()->sync($roles);
             $membership->load('roles');
 
             Audit::record(TenantAdminEvent::MemberUpdated, $tenant, $tenant->realm, [
