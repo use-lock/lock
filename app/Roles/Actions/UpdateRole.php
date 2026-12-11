@@ -16,17 +16,23 @@ final readonly class UpdateRole
 
     /**
      * @param  list<string>  $scopeIds
+     * @param  list<string>|null  $resourceIds  resources the role grants every scope of; null keeps them
      */
-    public function handle(Role $role, string $name, ?string $description, array $scopeIds): void
+    public function handle(Role $role, string $name, ?string $description, array $scopeIds, ?array $resourceIds = null): void
     {
         $this->rules->ensureMutable($role);
 
-        DB::transaction(function () use ($role, $name, $description, $scopeIds): void {
+        DB::transaction(function () use ($role, $name, $description, $scopeIds, $resourceIds): void {
             $before = $role->only(['name', 'description']);
             $scopesBefore = $this->scopeSnapshot($role);
 
             $role->fill(['name' => $name, 'description' => $description])->save();
             $role->scopes()->sync($this->rules->scopeIds($role->realm, $scopeIds));
+            $resourcesBefore = $role->resources()->pluck('resources.identifier')->sort()->values()->all();
+
+            if ($resourceIds !== null) {
+                $role->resources()->sync($this->rules->resourceIds($role->realm, $resourceIds));
+            }
 
             $changes = [];
 
@@ -40,6 +46,12 @@ final readonly class UpdateRole
 
             if (array_keys($scopesBefore) !== array_keys($scopesAfter)) {
                 $changes['scopes'] = ['old' => array_values($scopesBefore), 'new' => array_values($scopesAfter)];
+            }
+
+            $resourcesAfter = $role->resources()->pluck('resources.identifier')->sort()->values()->all();
+
+            if ($resourcesBefore !== $resourcesAfter) {
+                $changes['resources'] = ['old' => $resourcesBefore, 'new' => $resourcesAfter];
             }
 
             if ($changes !== []) {
