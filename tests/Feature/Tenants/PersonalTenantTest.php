@@ -9,6 +9,7 @@ use App\Tenants\Actions\CreateTenant;
 use Tests\TestCase;
 
 use function Tests\Helpers\realmRoute;
+use function Tests\Helpers\tenancyRealm;
 
 function registerIn(TestCase $test, Realm $realm, string $email = 'ada@example.com'): User
 {
@@ -20,14 +21,6 @@ function registerIn(TestCase $test, Realm $realm, string $email = 'ada@example.c
     ])->assertRedirect();
 
     return User::where('email', $email)->firstOrFail();
-}
-
-function tenancyRealm(bool $tenantOnRegistration = true): Realm
-{
-    $realm = Realm::factory()->create();
-    $realm->writeSettings(['tenancy' => true, 'tenant_on_registration' => $tenantOnRegistration]);
-
-    return $realm;
 }
 
 it('gives a user who registers a personal tenant holding the realm owner presets', function () {

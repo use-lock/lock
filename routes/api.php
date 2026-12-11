@@ -9,6 +9,8 @@ use App\Realms\Http\Api\V1\Controllers\RealmController;
 use App\Realms\Http\Api\V1\Controllers\RealmThemeAssetController;
 use App\Realms\Http\Api\V1\Controllers\SocialProviderController;
 use App\Resources\Http\Api\V1\Controllers\ResourceController;
+use App\Tenants\Http\Api\V1\Controllers\TenantController;
+use App\Tenants\Http\Api\V1\Controllers\TenantMemberController;
 use Illuminate\Support\Facades\Route;
 use Lock\Server\Tokens\Http\Middleware\CheckAudience;
 
@@ -75,6 +77,21 @@ Route::prefix('v1')
                 Route::post('realms/{realm}/resources', [ResourceController::class, 'store'])->name('realms.resources.store');
                 Route::patch('realms/{realm}/resources/{resource}', [ResourceController::class, 'update'])->name('realms.resources.update');
                 Route::delete('realms/{realm}/resources/{resource}', [ResourceController::class, 'destroy'])->name('realms.resources.destroy');
+            });
+
+            Route::middleware(EnsureScopes::using(ManagementScope::TenantsRead))->group(function (): void {
+                Route::get('realms/{realm}/tenants', [TenantController::class, 'index'])->name('realms.tenants.index');
+                Route::get('realms/{realm}/tenants/{tenant}', [TenantController::class, 'show'])->name('realms.tenants.show');
+                Route::get('realms/{realm}/tenants/{tenant}/members', [TenantMemberController::class, 'index'])->name('realms.tenants.members.index');
+                Route::get('realms/{realm}/tenants/{tenant}/members/{user}', [TenantMemberController::class, 'show'])->name('realms.tenants.members.show');
+            });
+
+            Route::middleware(EnsureScopes::using(ManagementScope::TenantsWrite))->group(function (): void {
+                Route::post('realms/{realm}/tenants', [TenantController::class, 'store'])->name('realms.tenants.store');
+                Route::patch('realms/{realm}/tenants/{tenant}', [TenantController::class, 'update'])->name('realms.tenants.update');
+                Route::delete('realms/{realm}/tenants/{tenant}', [TenantController::class, 'destroy'])->name('realms.tenants.destroy');
+                Route::put('realms/{realm}/tenants/{tenant}/members/{user}', [TenantMemberController::class, 'update'])->name('realms.tenants.members.update');
+                Route::delete('realms/{realm}/tenants/{tenant}/members/{user}', [TenantMemberController::class, 'destroy'])->name('realms.tenants.members.destroy');
             });
         });
     });

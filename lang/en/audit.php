@@ -9,6 +9,7 @@ return [
             'client' => 'Client',
             'role' => 'Role',
             'resource' => 'Resource',
+            'tenant' => 'Tenant',
         ],
         'types' => [
             'role' => [
@@ -33,6 +34,13 @@ return [
                 'created' => 'Realm created',
                 'updated' => 'Realm updated',
                 'deleted' => 'Realm deleted',
+            ],
+            'tenant' => [
+                'created' => 'Tenant created',
+                'updated' => 'Tenant updated',
+                'deleted' => 'Tenant deleted',
+                'member-updated' => 'Tenant member added or changed',
+                'member-removed' => 'Tenant member removed',
             ],
             'resource' => [
                 'created' => 'Resource created',
