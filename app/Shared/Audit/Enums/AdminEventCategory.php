@@ -10,6 +10,7 @@ enum AdminEventCategory: string
     case Client = 'client';
     case Role = 'role';
     case Resource = 'resource';
+    case Tenant = 'tenant';
 
     public function label(): string
     {

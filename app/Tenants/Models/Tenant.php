@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $updated_at
  * @property-read Realm $realm
  * @property-read Collection<int, Membership> $memberships
+ * @property-read int|null $memberships_count
  * @property-read Collection<int, User> $users
  * @property-read Collection<int, Role> $roles
  */
