@@ -13,6 +13,7 @@ return [
     'realms' => 'Realms',
     'resources' => 'Resources',
     'roles' => 'Rollen',
+    'tenants' => 'Tenants',
     'settings' => 'Einstellungen',
     'toggle-sidebar' => 'Seitenleiste umschalten',
     'users' => 'Benutzer',
