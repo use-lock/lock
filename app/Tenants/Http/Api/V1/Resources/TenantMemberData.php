@@ -11,7 +11,7 @@ use Carbon\CarbonImmutable;
 
 final class TenantMemberData extends Data
 {
-    /** @param list<array{id: string, name: string}> $roles */
+    /** @param array<int, array{id: string, name: string}> $roles */
     public function __construct(
         #[SpecProperty('The UUID of the user, used in this API’s paths.')]
         public string $user,
