@@ -5,13 +5,15 @@ namespace App\Resources\Support;
 
 use App\Realms\Models\Realm;
 use App\Resources\Models\Resource;
+use App\Shared\Tenants\TenantScope;
 use Lock\Server\Shared\Realms\RealmAudiences;
 use Lock\Server\Shared\Realms\RealmResolver;
 use Lock\Server\Shared\Scopes\ScopeCatalog;
 
 /**
  * Only the requested resource's scopes are served, which keeps the realm from
- * issuing a scope the addressed resource never declared.
+ * issuing a scope the addressed resource never declared. A realm with tenancy
+ * also serves the tenant scope, whatever the audience.
  */
 final readonly class ResourceScopeCatalog implements ScopeCatalog
 {
@@ -33,7 +35,9 @@ final readonly class ResourceScopeCatalog implements ScopeCatalog
             return [];
         }
 
-        $catalog = [];
+        $catalog = $realm->hasTenancy()
+            ? [TenantScope::TEMPLATE => __('tenants.scope', ['tenant' => '{tenant}'])]
+            : [];
 
         foreach ($this->resources->resources($realm) as $resource) {
             if (! in_array($this->identifier($resource), $audiences, true)) {
