@@ -48,6 +48,7 @@ use Lock\Server\Tokens\Concerns\HasAccessTokens;
  * @property string $realm_id
  * @property string|null $locale
  * @property string|null $timezone
+ * @property array<string, mixed>|null $properties
  * @property-read Realm $realm
  * @property-read DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
@@ -215,6 +216,7 @@ final class User extends Authenticatable implements HasLocalePreference, MustVer
             'email_verified_at' => 'datetime',
             'blocked_at' => 'datetime',
             'password' => 'hashed',
+            'properties' => 'array',
         ];
     }
 }

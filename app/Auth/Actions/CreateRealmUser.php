@@ -7,6 +7,7 @@ use App\Auth\Data\CreateUserData;
 use App\Auth\Enums\UserAdminEvent;
 use App\Auth\Models\User;
 use App\Auth\Support\UserLocales;
+use App\Auth\Support\UserProperties;
 use App\Realms\Models\Realm;
 use App\Shared\Audit\Audit;
 use App\Shared\Auth\Contracts\CreatesRealmUser;
@@ -32,9 +33,15 @@ final readonly class CreateRealmUser implements CreatesRealmUser
             'locale' => [Rule::in(UserLocales::all())],
         ])->validate();
 
+        $properties = is_array($data->properties) ? UserProperties::replace($data->properties) : null;
+
         $user = $this->handle($realm, $data->name, $data->email, $data->password instanceof Optional ? null : $data->password, $data->verified);
 
         $preferences = $data->toAttributes(only: ['locale', 'timezone']);
+
+        if ($properties !== null) {
+            $preferences['properties'] = $properties;
+        }
 
         if ($preferences !== []) {
             $user->forceFill($preferences)->save();

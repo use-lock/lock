@@ -7,6 +7,7 @@ use App\Auth\Data\UpdateUserData;
 use App\Auth\Enums\UserAdminEvent;
 use App\Auth\Models\User;
 use App\Auth\Support\UserLocales;
+use App\Auth\Support\UserProperties;
 use App\Shared\Audit\Audit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -29,6 +30,10 @@ final class UpdateRealmUser
             'locale' => ['nullable', Rule::in(UserLocales::all())],
         ])->validate();
 
+        if (is_array($data->properties)) {
+            $attributes['properties'] = UserProperties::merge($user->properties, $data->properties);
+        }
+
         $this->apply($user, $attributes);
     }
 
@@ -37,8 +42,9 @@ final class UpdateRealmUser
     {
         DB::transaction(function () use ($user, $attributes): void {
             $before = $this->snapshot($user);
+            $propertiesBefore = $user->properties ?? [];
 
-            $fill = array_intersect_key($attributes, array_flip(['name', 'email', 'locale', 'timezone']));
+            $fill = array_intersect_key($attributes, array_flip(['name', 'email', 'locale', 'timezone', 'properties']));
 
             if (array_key_exists('verified', $attributes)) {
                 $fill['email_verified_at'] = $attributes['verified'] === true ? ($user->email_verified_at ?? now()) : null;
@@ -52,6 +58,10 @@ final class UpdateRealmUser
                 if ($value !== $before[$field]) {
                     $changes[$field] = ['old' => $before[$field], 'new' => $value];
                 }
+            }
+
+            if (($user->properties ?? []) !== $propertiesBefore) {
+                $changes['properties'] = ['keys' => array_keys(array_merge($propertiesBefore, $user->properties ?? []))];
             }
 
             if ($changes !== []) {

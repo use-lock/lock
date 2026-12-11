@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 return [
+    'scope' => 'Read and change your profile and your properties',
     'title' => 'Account',
     'sections' => [
         'login' => 'Sign-in',
