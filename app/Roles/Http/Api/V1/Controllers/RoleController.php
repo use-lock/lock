@@ -104,7 +104,7 @@ final readonly class RoleController
             $role,
             $data->name instanceof Optional ? $role->name : $data->name,
             $data->description instanceof Optional ? $role->description : $data->description,
-            $data->scopes instanceof Optional ? $role->scopes->map(fn (ResourceScope $scope): string => $scope->id)->values()->all() : $this->rules->scopeIdsForValues($realm, array_values($data->scopes)),
+            $data->scopes instanceof Optional ? array_values($role->scopes->map(fn (ResourceScope $scope): string => $scope->id)->all()) : $this->rules->scopeIdsForValues($realm, array_values($data->scopes)),
             $data->resources instanceof Optional ? null : array_values($data->resources),
         );
 
