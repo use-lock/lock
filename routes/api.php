@@ -9,6 +9,7 @@ use App\Realms\Http\Api\V1\Controllers\RealmController;
 use App\Realms\Http\Api\V1\Controllers\RealmThemeAssetController;
 use App\Realms\Http\Api\V1\Controllers\SocialProviderController;
 use App\Resources\Http\Api\V1\Controllers\ResourceController;
+use App\Roles\Http\Api\V1\Controllers\RoleController;
 use App\Tenants\Http\Api\V1\Controllers\TenantController;
 use App\Tenants\Http\Api\V1\Controllers\TenantMemberController;
 use Illuminate\Support\Facades\Route;
@@ -77,6 +78,17 @@ Route::prefix('v1')
                 Route::post('realms/{realm}/resources', [ResourceController::class, 'store'])->name('realms.resources.store');
                 Route::patch('realms/{realm}/resources/{resource}', [ResourceController::class, 'update'])->name('realms.resources.update');
                 Route::delete('realms/{realm}/resources/{resource}', [ResourceController::class, 'destroy'])->name('realms.resources.destroy');
+            });
+
+            Route::middleware(EnsureScopes::using(ManagementScope::RolesRead))->group(function (): void {
+                Route::get('realms/{realm}/roles', [RoleController::class, 'index'])->name('realms.roles.index');
+                Route::get('realms/{realm}/roles/{role}', [RoleController::class, 'show'])->name('realms.roles.show');
+            });
+
+            Route::middleware(EnsureScopes::using(ManagementScope::RolesWrite))->group(function (): void {
+                Route::post('realms/{realm}/roles', [RoleController::class, 'store'])->name('realms.roles.store');
+                Route::patch('realms/{realm}/roles/{role}', [RoleController::class, 'update'])->name('realms.roles.update');
+                Route::delete('realms/{realm}/roles/{role}', [RoleController::class, 'destroy'])->name('realms.roles.destroy');
             });
 
             Route::middleware(EnsureScopes::using(ManagementScope::TenantsRead))->group(function (): void {
