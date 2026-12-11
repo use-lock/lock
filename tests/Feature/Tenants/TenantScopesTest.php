@@ -135,7 +135,7 @@ it('drops the tenant scopes when a token would act in two tenants', function () 
     memberOf($this->acme, $this->user, roleGranting($this->realm, RoleKind::TenantPreset, $this->read));
     memberOf($globex, $this->user);
 
-    expect(grantedIn($this->realm, [new Scope('projects:read'), tenantScope('acme'), tenantScope('globex')], $this->user))->toBe([]);
+    expect(grantedIn($this->realm, [new Scope('projects:read'), tenantScope('acme'), tenantScope('globex')], $this->user))->toBeEmpty();
 });
 
 it('keeps every scope without a user or outside tenancy', function () {
@@ -157,5 +157,5 @@ it('carries the active tenant and the roles held in it on the access token', fun
     expect(tenantClaims($this->realm, $this->user, ['openid', 'tenant:acme']))->toBe([
         TenantTokenClaims::TENANT => ['id' => $this->acme->id, 'slug' => 'acme', 'name' => 'Acme'],
         TenantTokenClaims::TENANT_ROLES => ['Billing', 'Editor'],
-    ])->and(tenantClaims($this->realm, $this->user, ['openid']))->toBe([]);
+    ])->and(tenantClaims($this->realm, $this->user, ['openid']))->toBeEmpty();
 });
