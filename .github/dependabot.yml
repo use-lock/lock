@@ -32,6 +32,11 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 5
+    ignore:
+      # Playwright 1.66 `run-server` exits right after pest-plugin-browser starts
+      # it, so every browser test fails. Re-check with the next minor.
+      - dependency-name: "playwright"
+        versions: ["1.66.x"]
     groups:
       npm:
         patterns:
