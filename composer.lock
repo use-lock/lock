@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c6959f293aba0dc4ac5af8d5984bc65f",
+    "content-hash": "7897468f0aa264547fb1c3a09900a959",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -10710,16 +10710,16 @@
         },
         {
             "name": "use-lock/server",
-            "version": "0.3.2",
+            "version": "0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/use-lock/server.git",
-                "reference": "286370c50cf699a82ce6c33f4c22674e204d9d4f"
+                "reference": "cb6c84fe68121d552a13327176f059c4f395a989"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/use-lock/server/zipball/286370c50cf699a82ce6c33f4c22674e204d9d4f",
-                "reference": "286370c50cf699a82ce6c33f4c22674e204d9d4f",
+                "url": "https://api.github.com/repos/use-lock/server/zipball/cb6c84fe68121d552a13327176f059c4f395a989",
+                "reference": "cb6c84fe68121d552a13327176f059c4f395a989",
                 "shasum": ""
             },
             "require": {
@@ -10806,8 +10806,8 @@
                 "issues": "https://github.com/use-lock/server/issues",
                 "source": "https://github.com/use-lock/server"
             },
-            "time": "2026-12-11T11:33:22+00:00",
-            "published-time": "2026-12-11T11:33:35+00:00"
+            "time": "2026-12-11T13:47:32+00:00",
+            "published-time": "2026-12-11T13:47:32+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
