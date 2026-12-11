@@ -1076,6 +1076,148 @@
                 "x-group": "auth"
             }
         },
+        "/v1/me": {
+            "get": {
+                "operationId": "account.show",
+                "description": "Send a user access token of this realm that carries the `account` scope. Service tokens are rejected.",
+                "summary": "Read the authenticated user",
+                "tags": ["User"],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccountData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                },
+                "x-group": "auth",
+                "security": [
+                    {
+                        "protocolBearer": []
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "account.update",
+                "description": "Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.",
+                "summary": "Update the authenticated user",
+                "tags": ["User"],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateAccountData"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AccountData"
+                                        }
+                                    },
+                                    "required": ["data"]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "description": "The maximum number of requests allowed in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "description": "The number of requests left in the current window.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": ["message"]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                },
+                "x-group": "auth",
+                "security": [
+                    {
+                        "protocolBearer": []
+                    }
+                ]
+            }
+        },
         "/.well-known/openid-configuration": {
             "get": {
                 "operationId": "oidc.discovery.get",
@@ -1397,6 +1539,53 @@
             }
         },
         "schemas": {
+            "AccountData": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The subject identifier of the user."
+                    },
+                    "realm": {
+                        "type": "string",
+                        "description": "The slug of the realm the user belongs to."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Display name."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address."
+                    },
+                    "email_verified_at": {
+                        "type": ["string", "null"],
+                        "description": "When the email address was verified."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone."
+                    },
+                    "properties": {
+                        "type": "string",
+                        "description": "Free-form JSON object the user and administrators keep on the account."
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was created."
+                    },
+                    "updated_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was last changed."
+                    }
+                },
+                "required": ["id", "realm", "name", "email", "properties"],
+                "title": "AccountData"
+            },
             "AuthorizationCodeRequest": {
                 "type": "object",
                 "title": "Authorization code",
@@ -1832,6 +2021,47 @@
                 },
                 "required": ["name"],
                 "title": "CreateTenantData"
+            },
+            "CreateUserData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user.",
+                        "maxLength": 255
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Email address, unique within the realm.",
+                        "maxLength": 255
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Initial password, checked against the realm's password policy. Without one the user is invited by email to choose their own."
+                    },
+                    "verified": {
+                        "type": "boolean",
+                        "description": "Whether the email address counts as verified."
+                    },
+                    "locale": {
+                        "type": "string",
+                        "description": "Preferred language, one of the locales Lock ships."
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "Preferred IANA time zone."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "Free-form JSON object for the application's own user properties, at most 16 KB.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": ["name", "email"],
+                "title": "CreateUserData"
             },
             "CreatedClientData": {
                 "type": "object",
@@ -3359,6 +3589,15 @@
                 "required": ["client_id"],
                 "title": "SocialProviderPublicConfigData"
             },
+            "SyncUserRolesData": {
+                "type": "object",
+                "properties": {
+                    "roles": {
+                        "type": "object"
+                    }
+                },
+                "title": "SyncUserRolesData"
+            },
             "TenantData": {
                 "type": "object",
                 "properties": {
@@ -3486,6 +3725,32 @@
                     }
                 },
                 "description": "actor_token and actor_token_type are unsupported. Additional grant parameters may be consumed by configured token-exchange extensions."
+            },
+            "UpdateAccountData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name.",
+                        "maxLength": 255
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language, one of the locales Lock ships. `null` falls back to the default."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone. `null` falls back to the default."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "A JSON merge patch (RFC 7396) for the properties: keys set to `null` are removed, objects merge, other values replace.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "title": "UpdateAccountData"
             },
             "UpdateClientData": {
                 "type": "object",
@@ -3670,9 +3935,156 @@
                     }
                 },
                 "title": "UpdateTenantData"
+            },
+            "UpdateUserData": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user.",
+                        "maxLength": 255
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Email address, unique within the realm.",
+                        "maxLength": 255
+                    },
+                    "verified": {
+                        "type": "boolean",
+                        "description": "Whether the email address counts as verified."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language, one of the locales Lock ships. `null` falls back to the default."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone. `null` falls back to the default."
+                    },
+                    "properties": {
+                        "type": "array",
+                        "description": "A JSON merge patch (RFC 7396) for the user's properties: keys set to `null` are removed, objects merge, other values replace.",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "title": "UpdateUserData"
+            },
+            "UserData": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The UUID of the user, used in this API\u2019s paths."
+                    },
+                    "realm": {
+                        "type": "string",
+                        "description": "The slug of the realm the user belongs to."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Display name of the user."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Email address of the user."
+                    },
+                    "email_verified_at": {
+                        "type": ["string", "null"],
+                        "description": "When the email address was verified."
+                    },
+                    "blocked_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was blocked. A blocked user cannot sign in."
+                    },
+                    "mfa": {
+                        "type": "boolean",
+                        "description": "Whether the user has a confirmed authenticator app or a passkey."
+                    },
+                    "locale": {
+                        "type": ["string", "null"],
+                        "description": "Preferred language."
+                    },
+                    "timezone": {
+                        "type": ["string", "null"],
+                        "description": "Preferred IANA time zone."
+                    },
+                    "roles": {
+                        "type": "array",
+                        "description": "Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "properties": {
+                        "type": "string",
+                        "description": "Free-form JSON object the user and administrators keep on the account."
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was created."
+                    },
+                    "updated_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user was last changed."
+                    }
+                },
+                "required": ["id", "realm", "name", "email", "mfa", "roles", "properties"],
+                "title": "UserData"
+            },
+            "UserMembershipData": {
+                "type": "object",
+                "properties": {
+                    "tenant": {
+                        "type": "string",
+                        "description": "The UUID of the tenant, used in this API\u2019s paths."
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "Slug that names the tenant in the `tenant:{slug}` scope."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Human readable name of the tenant."
+                    },
+                    "roles": {
+                        "type": "array",
+                        "description": "Roles the user holds in the tenant, sorted by name.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "created_at": {
+                        "type": ["string", "null"],
+                        "description": "When the user joined the tenant."
+                    }
+                },
+                "required": ["tenant", "slug", "name", "roles"],
+                "title": "UserMembershipData"
             }
         },
         "responses": {
+            "AuthenticationException": {
+                "description": "Unauthenticated",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": ["message"]
+                        }
+                    }
+                }
+            },
             "ValidationException": {
                 "description": "Validation error",
                 "content": {
